@@ -118,4 +118,57 @@ def convert_adjacency_to_csr(
 Δηλαδή γείτονες του i = adjncy[xadj[i]:xadj].
 Το adjcwgt έχει τα αντίστοιχα weights, και vwgt είναι 1 για κάθε node."""
 
-def build_weighted_knn_csr() #stopped here
+def build_weighted_knn_csr(
+    X: np.ndarray,
+    k: int,
+    L2: str = "euclidean",
+) -> Tuple[List[int], List[int], List[int], List[int]]:
+    """X -> k_nn- > directed knn graph ->
+       undirected weighted grapgh ->
+       csr -> xadj, adjncy, adjcwgt, vwgt
+    Entry:
+        X: np.ndarray, shape (n, d)
+            Input dataset
+        k: int
+            Number of nearest neighbors for the initial k-NN graph
+        metric: str
+            Distance metric for k-NN(L2)
+    Exit(kahip input):
+        xadj: List[int]
+            CSR xadj array
+        adjncy: List[int]
+            CSR adjncy array
+        adjcwgt: List[int]
+            CSR adjcwgt array
+        vwgt: List[int]
+            CSR vwgt array
+    """
+
+    knn_indices = build_knn_graph(X, k=k, metric=L2, return_distances=False)  #(n, k)
+
+    adj_lists, w_lists = convert_to_weighted_undirected(knn_indices)
+
+    xadj, adjncy, adjcwgt, vwgt = convert_adjacency_to_csr(adj_lists, w_lists)
+
+    return xadj, adjncy, adjcwgt, vwgt #returning csr format for kahip
+
+def kahip_partition(
+    X: np.ndarray,
+    k: int,
+    nblocks: int,
+    imbalance: float = 0.03,
+    seed: int = 1,
+    metric: str = "euclidean",
+    mode: int = 2, #strong
+    suppress_output: bool = True, 
+):
+    """Entry: 
+        as explained in slides
+        Exit:
+        edgecut: int
+            Total weight of cut edges
+        blocks: List[int]
+            blocks[i] = block assignment of node i(0 to nblocks-1)        
+    """
+
+    
