@@ -1,0 +1,16 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+
+# IDE stuff
+.vscode/
+.idea/
+
+# Data (if you don't want big datasets in git)
+data/
