@@ -1,61 +1,72 @@
 import numpy as np
 from typing import Tuple, List
-import kahip 
+import kahip
 
 from .build_knn import build_knn_graph
+
 
 def convert_to_weighted_undirected(
     knn_indices: np.ndarray,
 ) -> Tuple[List[List[int]], List[List[int]]]:
     """
-    Converts the directed k-NN graph (knn_indices)  
-    to an undirected weighted graph as per the neural lsh theory 
-    Entry:
+    Convert a directed k-NN graph (knn_indices) to an undirected weighted graph
+    as in the Neural LSH description.
+
+    Entry
+    -----
     knn_indices : np.ndarray, shape (n, k)
-        knn_indices[i, :] = indices of k nearest neighbors of i
+        knn_indices[i, :] = indices of k nearest neighbors of i (directed).
 
-    neural lsh theory:
-    - we initally have directed edges i -> j if j ∈ NN_k(i).
-    - Symmetrization: {i,j} ∈ E if j ∈ NN_k(i) or i ∈ NN_k(j).
+    Neural LSH theory
+    -----------------
+    - Initially we have directed edges i -> j if j ∈ NN_k(i).
+    - Symmetrization: {i,j} ∈ E if j ∈ NN_k(i) OR i ∈ NN_k(j).
     - Edge weights:
-        * 2 if i ↔ j (mutual neighbors)
-        * 1 if it is one-sided (only from i -> j or from j -> i)
+        * 2 if i ↔ j (mutual neighbors),
+        * 1 if it is one-sided (only i -> j or only j -> i).
 
-    Exit:
-    adj_lists : List[List[int]]
-        adj_lists[i] = list of j neighbors of the i node (undirected)
+    Exit
+    ----
+    adjacency_lists : List[List[int]]
+        adjacency_lists[i] = list of j neighbors of node i (undirected).
     weight_lists : List[List[int]]
-        weight_lists[i][t] = wigth for the edge (i, adj_lists[i][t]) ∈ {1, 2}
+        weight_lists[i][t] = weight for edge (i, adjacency_lists[i][t]) ∈ {1, 2}.
     """
     if knn_indices.ndim != 2:
-        raise ValueError("knn_indices must be 2d array of shape (n, k), we got shape {knn_indices.shape}")
-    
+        raise ValueError(
+            f"knn_indices must be 2D array of shape (n, k), got shape {knn_indices.shape}"
+        )
+
     n, k = knn_indices.shape
 
-    #key: (u, v) edge with u < v, value = 1 or 2
-    edge_w = {} #empty dict for wights of edges
+    # key: (u, v) with u < v
+    # value: 1 or 2 (edge weight)
+    edge_w = {}
 
     for i in range(n):
         for j in knn_indices[i]:
-            j = int(j)  #ensure it is int
+            j = int(j)  # ensure Python int
             if j < 0 or j >= n:
-                raise ValueError(f"Invalid neighbor index {j} for node {i} with n={n}") #bounds check
-            
-            if i == j: #skip self loops
+                raise ValueError(
+                    f"Invalid neighbor index {j} for node {i} with n={n}"
+                )
+            if i == j:
+                # skip self-loops
                 continue
 
-            u, v = (i, j) if i < j else (j, i) #giving an order to the edge
+            # normalize order so (u,v) has u < v
+            u, v = (i, j) if i < j else (j, i)
 
-            prev_w = edge_w.get((u, v), 0) #get previous weight or 0 if not present
+            prev_w = edge_w.get((u, v), 0)
             if prev_w == 0:
-                edge_w[(u, v)] = 1 #one sided edge
+                # first time we see this undirected edge → one-sided so far
+                edge_w[(u, v)] = 1
             elif prev_w == 1:
-                edge_w[(u, v)] = 2 #mutual edge
-            #if prev_w == 2, do nothing, already mutual
+                # second time (from the other direction) → mutual
+                edge_w[(u, v)] = 2
+            # if prev_w == 2 → already mutual, nothing to change
 
-    #now that  we have all edges and their weights in edge_w stored
-    #we will convert them to adjacency lists for later conversion to csr matrix
-
+    # Convert to adjacency lists with weights (symmetric)
     adjacency_lists: List[List[int]] = [[] for _ in range(n)]
     weight_lists: List[List[int]] = [[] for _ in range(n)]
 
@@ -65,36 +76,52 @@ def convert_to_weighted_undirected(
 
         adjacency_lists[v].append(u)
         weight_lists[v].append(w)
-    
+
+    # Optional: sort neighbors for deterministic ordering (useful for debugging)
+    for i in range(n):
+        zipped = sorted(
+            zip(adjacency_lists[i], weight_lists[i]),
+            key=lambda x: x[0],
+        )
+        adjacency_lists[i] = [j for j, _ in zipped]
+        weight_lists[i] = [w for _, w in zipped]
+
     return adjacency_lists, weight_lists
 
-""" comment for readme use:Παίρνω τις k-NN λίστες (directed: i → j).
-Φτιάχνω ένα dictionary από μη κατευθυνόμενες ακμές (u,v) με u < v.
-Αν μια ακμή τη δω μόνο από τη μία μεριά, παίρνει βάρος 1.
-Αν τη δω και από τις δύο (i→j και j→i), τότε είναι mutual neighbor και βάζω βάρος 2.
-Τελικά, φτιάχνω adjacency lists για κάθε κόμβο με τα αντίστοιχα βάρη. """
 
 def convert_adjacency_to_csr(
     adjacency_lists: List[List[int]],
     weight_lists: List[List[int]],
 ) -> Tuple[List[int], List[int], List[int], List[int]]:
     """
-    Converting adjacency list to given CSR format (xadj, adjncy, adjcwgt, vwgt) as required by kahip partitioning functions
-    Entry:
-         adjacency_lists[i]: List of neighbors of node i
-         weight_lists[i]: List of weights for edges from node i to its neighbors
-    Exit:
-        xadj: Aggregate #neighbors 
-        adjncy:  Flattened neighbor indices (0-based).
-        adjcwgt: Edge weights (importance / penalty to cut).
-        vwgt: Node weights (here all 1)
-    """
+    Convert adjacency lists to CSR format (vwgt, xadj, adjcwgt, adjncy)
+    as required by KaHIP.
 
+    Entry
+    -----
+    adjacency_lists[i] : List[int]
+        Neighbors of node i.
+    weight_lists[i] : List[int]
+        Weights for edges from node i to its neighbors.
+
+    Exit
+    ----
+    vwgt : List[int]
+        Node weights (here all 1).
+    xadj : List[int]
+        CSR row pointer. Neighbors of i are in adjncy[xadj[i] : xadj[i+1]].
+    adjcwgt : List[int]
+        Edge weights corresponding to adjncy.
+    adjncy : List[int]
+        Neighbor indices (0-based).
+    """
     n = len(adjacency_lists)
     if n != len(weight_lists):
-        raise ValueError("adjacency lists and list of weights must have the same length\n")
-    
-    xadj: List[int] = [0]  #starting with 0
+        raise ValueError(
+            "adjacency_lists and weight_lists must have the same length"
+        )
+
+    xadj: List[int] = [0]
     adjncy: List[int] = []
     adjcwgt: List[int] = []
 
@@ -102,55 +129,59 @@ def convert_adjacency_to_csr(
         neighbors = adjacency_lists[i]
         weights = weight_lists[i]
         if len(neighbors) != len(weights):
-            raise ValueError(f"Node {i} has different number of neighbors and weights\n")
-    
-        adjncy.extend(neighbors) #exteding neighbors elements individually onto adjncy
-        adjcwgt.extend(weights) #exteding weights elements individually onto adjcwgt
-        xadj.append(len(adjncy))  #aggregate count until now
+            raise ValueError(
+                f"Node {i} has different number of neighbors and weights "
+                f"({len(neighbors)} vs {len(weights)})"
+            )
 
-    vwgt = [1] * n  
+        adjncy.extend(neighbors)
+        adjcwgt.extend(weights)
+        xadj.append(len(adjncy))
 
-    return xadj, adjncy, adjcwgt, vwgt
+    vwgt = [1] * n
+    return vwgt, xadj, adjcwgt, adjncy
 
-"""comment for LATER README USE: Παίρνω τις adjacency lists, και τις "στρώνω" σε ένα μεγάλο μονοδιάστατο vector adjncy.
-Το xadj[i] μου λέει από ποιο index του adjncy ξεκινάνε οι γείτονες του i,
-και xadj[i+1] πού τελειώνουν.
-Δηλαδή γείτονες του i = adjncy[xadj[i]:xadj].
-Το adjcwgt έχει τα αντίστοιχα weights, και vwgt είναι 1 για κάθε node."""
 
 def build_weighted_knn_csr(
     X: np.ndarray,
     k: int,
-    L2: str = "euclidean",
+    metric: str = "euclidean",
 ) -> Tuple[List[int], List[int], List[int], List[int]]:
-    """X -> k_nn- > directed knn graph ->
-       undirected weighted grapgh ->
-       csr -> xadj, adjncy, adjcwgt, vwgt
-    Entry:
-        X: np.ndarray, shape (n, d)
-            Input dataset
-        k: int
-            Number of nearest neighbors for the initial k-NN graph
-        metric: str
-            Distance metric for k-NN(L2)
-    Exit(kahip input):
-        xadj: List[int]
-            CSR xadj array
-        adjncy: List[int]
-            CSR adjncy array
-        adjcwgt: List[int]
-            CSR adjcwgt array
-        vwgt: List[int]
-            CSR vwgt array
     """
+    From data X -> directed k-NN → undirected weighted graph → CSR.
 
-    knn_indices = build_knn_graph(X, k=k, metric=L2, return_distances=False)  #(n, k)
+    Entry
+    -----
+    X : np.ndarray, shape (n, d)
+        Input dataset.
+    k : int
+        Number of neighbors for the k-NN graph.
+    metric : str
+        Distance metric for k-NN (e.g. "euclidean").
+
+    Exit
+    ----
+    vwgt : List[int]
+        Vertex weights.
+    xadj : List[int]
+        CSR row pointer.
+    adjcwgt : List[int]
+        CSR edge weights.
+    adjncy : List[int]
+        CSR neighbor indices (0-based).
+    """
+    knn_indices, _ = build_knn_graph(
+        X,
+        k=k,
+        metric=metric,
+        return_distances=False,
+    )
 
     adj_lists, w_lists = convert_to_weighted_undirected(knn_indices)
+    vwgt, xadj, adjcwgt, adjncy = convert_adjacency_to_csr(adj_lists, w_lists)
 
-    xadj, adjncy, adjcwgt, vwgt = convert_adjacency_to_csr(adj_lists, w_lists)
+    return vwgt, xadj, adjcwgt, adjncy
 
-    return xadj, adjncy, adjcwgt, vwgt #returning csr format for kahip
 
 def kahip_partition(
     X: np.ndarray,
@@ -159,16 +190,101 @@ def kahip_partition(
     imbalance: float = 0.03,
     seed: int = 1,
     metric: str = "euclidean",
-    mode: int = 2, #strong
-    suppress_output: bool = True, 
+    mode: int = 2,  # STRONG
+    suppress_output: bool = True,
 ):
-    """Entry: 
-        as explained in slides
-        Exit:
-        edgecut: int
-            Total weight of cut edges
-        blocks: List[int]
-            blocks[i] = block assignment of node i(0 to nblocks-1)        
     """
+    Build a weighted k-NN graph from X, convert it to CSR, and run KaHIP.
 
-    
+    Entry
+    -----
+    X : np.ndarray, shape (n, d)
+        Input dataset.
+    k : int
+        Number of neighbors for the k-NN graph.
+    nblocks : int
+        Number of partitions (blocks) to create.
+    imbalance : float
+        Allowed imbalance between block weights (e.g., 0.03 for 3%).
+    seed : int
+        Random seed for KaHIP.
+    metric : str
+        Distance metric for k-NN (e.g. "euclidean").
+    mode : int
+        KaHIP mode, e.g. 0=FAST, 1=ECO, 2=STRONG.
+    suppress_output : bool
+        If True, KaHIP will not print to stdout.
+
+    Exit
+    ----
+    edgecut : int
+        Total weight of cut edges.
+    blocks : List[int]
+        blocks[i] ∈ {0, ..., nblocks-1} is the part assignment of node i.
+    """
+    vwgt, xadj, adjcwgt, adjncy = build_weighted_knn_csr(
+        X,
+        k=k,
+        metric=metric,
+    )
+
+    supress_output = 1 if suppress_output else 0  # note spelling in kahip
+
+    edgecut, blocks = kahip.kaffpa(
+        vwgt,       # vertex weights
+        xadj,       # CSR row pointer
+        adjcwgt,    # edge weights
+        adjncy,     # adjacency
+        nblocks,    # number of blocks
+        imbalance,  # imbalance
+        supress_output,
+        seed,
+        mode,
+    )
+
+    return edgecut, blocks
+
+
+if __name__ == "__main__":
+    # Tiny self-test: 5 points on a line
+    points = np.array(
+        [
+            [0.0],
+            [1.0],
+            [2.0],
+            [3.0],
+            [4.0],
+        ],
+        dtype=np.float32,
+    )
+    k = 2
+    nblocks = 2
+
+    print("Testing build_weighted_knn_csr on 5 points...")
+    vwgt, xadj, adjcwgt, adjncy = build_weighted_knn_csr(points, k=k)
+
+    print("vwgt   :", vwgt)
+    print("xadj   :", xadj)
+    print("adjcwgt:", adjcwgt)
+    print("adjncy :", adjncy)
+
+    for i in range(len(points)):
+        start = xadj[i]
+        end = xadj[i + 1]
+        neigh = adjncy[start:end]
+        w = adjcwgt[start:end]
+        print(f"Node {i} neighbors:", list(zip(neigh, w)))
+
+    print("\nTesting kahip_partition on 5 points...")
+    edgecut, blocks = kahip_partition(
+        X=points,
+        k=k,
+        nblocks=nblocks,
+        imbalance=0.03,
+        seed=1,
+        metric="euclidean",
+        mode=2,
+        suppress_output=True,
+    )
+    print("edgecut:", edgecut)
+    print("blocks :", blocks)
