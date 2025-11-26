@@ -1,11 +1,80 @@
 import numpy as np
 import torch
+from pathlib import Path
+import pickle
 from collections import Counter
 from typing import List, Dict, Any, Sequence
 
 from src.utils.data_pars_from_libs import load_mnist
 from src.graph.part_by_kahip import kahip_partition
 from src.models.mlp import BlockMLP, train_block_mlp
+
+def save_nlsh_index(index, out_dir: str):
+    """
+    Αποθηκεύει το Neural LSH index σε έναν φάκελο out_dir.
+
+    Αποθηκεύουμε:
+      - X.npy        : το dataset (n, d)
+      - blocks.npy   : τα block assignments (n,)
+      - inv_lists.pkl: οι inverted lists (λίστα από λίστες indices)
+      - model.pt     : το PyTorch MLP μοντέλο (ολόκληρο object)
+    """
+    out_path = Path(out_dir)
+    out_path.mkdir(parents=True, exist_ok=True)
+
+    X = index["X"]
+    blocks = index["blocks"]
+    inv_lists = index["inv_lists"]
+    model = index["model"]
+
+    # 1) Dataset & blocks
+    np.save(out_path / "X.npy", X)
+    np.save(out_path / "blocks.npy", blocks)
+
+    # 2) Inverted lists (λίστα από λίστες int)
+    with open(out_path / "inv_lists.pkl", "wb") as f:
+        pickle.dump(inv_lists, f)
+
+    # 3) MLP model (ολόκληρο object – PyTorch pickling)
+    torch.save(model, out_path / "model.pt")
+
+    print(f"[save_nlsh_index] Saved X, blocks, inv_lists, model to {out_path}")
+
+
+def load_nlsh_index(out_dir: str, device: str = "cpu"):
+    """
+    Φορτώνει ένα Neural LSH index από φάκελο out_dir.
+
+    Επιστρέφει dict:
+      - "X": np.ndarray (n, d)
+      - "blocks": np.ndarray (n,)
+      - "inv_lists": List[List[int]]
+      - "model": PyTorch MLP (στο σωστό device)
+    """
+    out_path = Path(out_dir)
+
+    X = np.load(out_path / "X.npy")
+    blocks = np.load(out_path / "blocks.npy")
+
+    with open(out_path / "inv_lists.pkl", "rb") as f:
+        inv_lists = pickle.load(f)
+
+    model = torch.load(out_path / "model.pt", map_location=device)
+    model.to(device)
+    model.eval()
+
+    print(f"[load_nlsh_index] Loaded index from {out_path}")
+    print(f"  X shape      : {X.shape}")
+    print(f"  blocks shape : {blocks.shape}")
+    print(f"  #blocks      : {blocks.max() + 1}")
+    print(f"  #inv_lists   : {len(inv_lists)}")
+
+    return {
+        "X": X,
+        "blocks": blocks,
+        "inv_lists": inv_lists,
+        "model": model,
+    }
 
 
 def build_inverted_lists(blocks: np.ndarray, nblocks: int) -> List[List[int]]:
@@ -162,3 +231,5 @@ if __name__ == "__main__":
         lr=1e-3,
     )
     print("\nNeural LSH index build finished (demo).")
+    out_dir = "indices/mnist_nlsh"
+    save_nlsh_index(index, out_dir)

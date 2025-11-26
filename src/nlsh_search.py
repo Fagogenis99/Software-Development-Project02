@@ -3,7 +3,7 @@ import torch
 from typing import Dict, Any, Tuple, List
 from time import perf_counter
 
-from src.nlsh_build import build_nlsh_index_mnist
+from src.nlsh_build import load_nlsh_index
 
 
 def brute_force_knn_with_range(
@@ -193,16 +193,9 @@ def main():
     Αργότερα, αυτό το main() θα αντικατασταθεί από version
     με parsing από -d, -q, -i, -o.
     """
-    # 1) Build demo index (MNIST subset)
-    index = build_nlsh_index_mnist(
-        n=2000,
-        k=10,
-        nblocks=16,
-        hidden_dims=(512, 256),
-        num_epochs=10,
-        batch_size=256,
-        lr=1e-3,
-    )
+    # 1) Load demo index από δίσκο (που έφτιαξε το nlsh_build.py)
+    index_dir = "indices/mnist_nlsh"
+    index = load_nlsh_index(index_dir, device="cpu")
 
     X = index["X"]
     n, d = X.shape
