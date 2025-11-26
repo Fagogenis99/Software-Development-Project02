@@ -54,4 +54,24 @@ def load_mnist(root: str, normalize: bool = False) -> np.ndarray:
     return x
 
 
+def load_dataset(data_root: str, data_type: str, normalize: bool = False):
+    """
+    Ενιαίο entrypoint για να φορτώνουμε datasets ανά τύπο.
+    Προς το παρόν υποστηρίζουμε μόνο 'mnist' (μέσω torchvision).
+    Αργότερα θα προσθέσουμε 'sift' κλπ σύμφωνα με την εργασία.
+    """
+    data_type = data_type.lower()
+
+    if data_type == "mnist":
+        return load_mnist(data_root, normalize=normalize)
+
+    elif data_type == "sift":
+        # TODO: όταν αποφασίσουμε/ξέρουμε το ακριβές format (binary/text),
+        # εδώ θα μπει ο loader του SIFT.
+        raise NotImplementedError("SIFT loading not implemented yet")
+
+    else:
+        raise ValueError(f"Unknown data_type={data_type}. Supported: 'mnist' (for now).")
+
+
 # SIFT DATASET loading #todo

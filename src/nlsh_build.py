@@ -2,6 +2,8 @@ import numpy as np
 import torch
 from pathlib import Path
 import pickle
+import argparse
+
 from collections import Counter
 from typing import List, Dict, Any, Sequence
 
@@ -219,17 +221,108 @@ def build_nlsh_index_mnist(
     return index
 
 
-if __name__ == "__main__":
-    # For now, just run a demo build on a subset of MNIST
-    index = build_nlsh_index_mnist(
-        n=2000,
-        k=10,
-        nblocks=16,
-        hidden_dims=(512, 256),
-        num_epochs=10,
-        batch_size=256,
-        lr=1e-3,
+def parse_args_build():
+    parser = argparse.ArgumentParser(
+        description="Build Neural LSH index (demo: MNIST subset)."
     )
-    print("\nNeural LSH index build finished (demo).")
-    out_dir = "indices/mnist_nlsh"
-    save_nlsh_index(index, out_dir)
+
+    # Που θα σωθεί το index
+    parser.add_argument(
+        "-i",
+        "--index-dir",
+        type=str,
+        default="indices/mnist_nlsh",
+        help="Directory to store the Neural LSH index (default: indices/mnist_nlsh)",
+    )
+
+    # Τύπος dataset (προς το παρόν μόνο mnist demo)
+    parser.add_argument(
+        "-type",
+        "--data-type",
+        type=str,
+        default="mnist",
+        help="Data type (currently only 'mnist' demo is implemented).",
+    )
+
+    # Πόσα points από το dataset
+    parser.add_argument(
+        "--n",
+        type=int,
+        default=2000,
+        help="Number of points to use from the dataset (MNIST demo).",
+    )
+
+    # k για k-NN graph
+    parser.add_argument(
+        "--k",
+        type=int,
+        default=10,
+        help="Number of neighbors k for k-NN graph (default: 10).",
+    )
+
+    # blocks (nblocks)
+    parser.add_argument(
+        "--blocks",
+        type=int,
+        default=16,
+        help="Number of KaHIP blocks (default: 16).",
+    )
+
+    # MLP training params
+    parser.add_argument(
+        "--epochs",
+        type=int,
+        default=10,
+        help="Number of epochs for MLP training (default: 10).",
+    )
+
+    parser.add_argument(
+        "--batch-size",
+        type=int,
+        default=256,
+        help="Batch size for MLP training (default: 256).",
+    )
+
+    parser.add_argument(
+        "--lr",
+        type=float,
+        default=1e-3,
+        help="Learning rate for MLP optimizer (default: 1e-3).",
+    )
+
+    return parser.parse_args()
+
+
+def main():
+    args = parse_args_build()
+
+    if args.data_type != "mnist":
+        raise NotImplementedError(
+            f"Currently only 'mnist' demo is implemented, got type={args.data_type}"
+        )
+
+    print("Building Neural LSH index (MNIST demo) with:")
+    print(f"  n       = {args.n}")
+    print(f"  k       = {args.k}")
+    print(f"  blocks  = {args.blocks}")
+    print(f"  epochs  = {args.epochs}")
+    print(f"  batch   = {args.batch_size}")
+    print(f"  lr      = {args.lr}")
+    print(f"  out_dir = {args.index_dir}")
+
+
+    index = build_nlsh_index_mnist(
+        n=args.n,
+        k=args.k,
+        nblocks=args.blocks,
+        hidden_dims=(512, 256),
+        num_epochs=args.epochs,
+        batch_size=args.batch_size,
+        lr=args.lr,
+    )
+
+    save_nlsh_index(index, args.index_dir)
+
+
+if __name__ == "__main__":
+    main()

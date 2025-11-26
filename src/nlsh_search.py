@@ -2,6 +2,7 @@ import numpy as np
 import torch
 from typing import Dict, Any, Tuple, List
 from time import perf_counter
+import argparse
 
 from src.nlsh_build import load_nlsh_index
 
@@ -14,26 +15,6 @@ def brute_force_knn_with_range(
 ) -> Tuple[np.ndarray, np.ndarray, List[int]]:
     """
     Brute-force L2 k-NN search + R-near neighbors.
-
-    Parameters
-    ----------
-    X : np.ndarray, shape (n, d)
-        Dataset.
-    q : np.ndarray, shape (d,)
-        Query vector.
-    k : int
-        Number of nearest neighbors.
-    R : float
-        Range radius for R-near neighbors (in L2).
-
-    Returns
-    -------
-    nn_idx : np.ndarray, shape (k_eff,)
-        Indices of the k nearest neighbors (global indices in X).
-    nn_dist : np.ndarray, shape (k_eff,)
-        True L2 distances to the k nearest neighbors.
-    r_neighbors : List[int]
-        Global indices i such that ||X[i] - q||_2 <= R.
     """
     q = q.astype(np.float32)
     diff = X - q[None, :]           # (n, d)
@@ -62,30 +43,6 @@ def nlsh_knn_query(
 ) -> Tuple[np.ndarray, np.ndarray, List[int]]:
     """
     Neural LSH k-NN search using the learned MLP and inverted lists.
-
-    Parameters
-    ----------
-    index : Dict[str, Any]
-        As returned by build_nlsh_index_mnist:
-          - "X": np.ndarray, (n, d)
-          - "blocks": np.ndarray, (n,)
-          - "inv_lists": List[List[int]]
-          - "model": trained BlockMLP
-    q : np.ndarray, shape (d,)
-        Query vector.
-    top_blocks : int
-        How many most likely blocks to use (multi-probe T).
-    k : int
-        Number of neighbors to return.
-
-    Returns
-    -------
-    nn_idx_global : np.ndarray, shape (k_eff,)
-        Indices in the original X array (approximate neighbors).
-    nn_dist : np.ndarray, shape (k_eff,)
-        L2 distances (computed only on candidate set).
-    chosen_blocks : List[int]
-        The blocks that were selected by the MLP for this query.
     """
     X = index["X"]
     inv_lists: List[List[int]] = index["inv_lists"]
@@ -151,15 +108,7 @@ def write_query_result(
 ):
     """
     Γράφει στο αρχείο f τα αποτελέσματα για ΕΝΑ query
-    στη μορφή:
-    <METHOD NAME> [Neural LSH]
-    Query: ...
-    Nearest neighbor-1: ...
-    distanceApproximate: ...
-    distanceTrue: ...
-    ...
-    R-near neighbors:
-    ...
+    στη μορφή του PDF.
     """
     print(f"{method_name} [Neural LSH]", file=f)
     print(f"Query: {query_id}", file=f)
@@ -175,55 +124,112 @@ def write_query_result(
         print(int(rid), file=f)
 
 
+def parse_args_search():
+    parser = argparse.ArgumentParser(
+        description="Neural LSH search (demo: use saved MNIST index)."
+    )
+
+    parser.add_argument(
+        "-i",
+        "--index-dir",
+        type=str,
+        default="indices/mnist_nlsh",
+        help="Directory of the Neural LSH index (default: indices/mnist_nlsh)",
+    )
+
+    parser.add_argument(
+        "-o",
+        "--output",
+        type=str,
+        default="output_demo.txt",
+        help="Output file path (default: output_demo.txt)",
+    )
+
+    parser.add_argument(
+        "-type",
+        "--data-type",
+        type=str,
+        default="mnist",
+        help="Data type (currently only 'mnist' demo is implemented).",
+    )
+
+    parser.add_argument(
+        "-N",
+        "--num-neighbors",
+        type=int,
+        default=10,
+        help="Number of nearest neighbors N (default: 10).",
+    )
+
+    parser.add_argument(
+        "-R",
+        "--radius",
+        type=float,
+        default=2.0,
+        help="Radius R for R-near neighbors (default: 2.0 for demo).",
+    )
+
+    parser.add_argument(
+        "-T",
+        "--top-blocks",
+        type=int,
+        default=2,
+        help="How many top blocks T to probe (multi-probe) (default: 2).",
+    )
+
+    parser.add_argument(
+        "--queries",
+        type=int,
+        default=5,
+        help="How many queries to test (randomly chosen from dataset) (default: 5).",
+    )
+
+    return parser.parse_args()
+
+
 def main():
     """
-    Demo version:
-      - Χτίζει Neural LSH index σε subset MNIST (2000 points).
+    Demo version με CLI:
+      - Φορτώνει Neural LSH index από δίσκο.
       - Διαλέγει μερικά τυχαία queries από το dataset.
-      - Για κάθε query τρέχει:
+      - Για κάθε query:
           * Neural LSH approximate search
           * Brute-force true search
-      - Υπολογίζει:
-          * AF (μόνο για τον 1ο neighbor)
-          * Recall@N
-          * QPS, tApproximateAverage, tTrueAverage
-      - Γράφει τα αποτελέσματα στο αρχείο output_demo.txt
-        στη μορφή του PDF.
-
-    Αργότερα, αυτό το main() θα αντικατασταθεί από version
-    με parsing από -d, -q, -i, -o.
+      - Υπολογίζει AF, Recall@N, QPS, tApproximateAverage, tTrueAverage
+      - Γράφει αποτελέσματα στο output file (τύπου 1ης εργασίας).
     """
-    # 1) Load demo index από δίσκο (που έφτιαξε το nlsh_build.py)
-    index_dir = "indices/mnist_nlsh"
-    index = load_nlsh_index(index_dir, device="cpu")
+    args = parse_args_search()
 
+    if args.data_type != "mnist":
+        raise NotImplementedError(
+            f"Currently only 'mnist' demo is implemented, got type={args.data_type}"
+        )
+
+    index = load_nlsh_index(args.index_dir, device="cpu")
     X = index["X"]
     n, d = X.shape
 
-    # Παράμετροι "αλγορίθμου" (σε πλήρη version θα έρχονται από CLI)
     METHOD_NAME = "NeuralLSH"
-    N = 10          # N nearest neighbors
-    R = 2.0         # range radius για το demo (στην εργασία θα έρχεται από -R)
-    T = 2           # top_blocks (multi-probe T)
+    N = args.num_neighbors
+    R = args.radius
+    T = args.top_blocks
+    n_queries = min(args.queries, n)
 
-    # Queries: εδώ διαλέγουμε λίγα σημεία από το ίδιο dataset
+    # random queries από το dataset
     np.random.seed(0)
-    n_queries = 5
     query_indices = np.random.choice(n, size=n_queries, replace=False)
 
-    # Για global metrics
-    af_values: List[float] = []       # approximation factors (1 per query)
-    recall_values: List[float] = []   # recall@N (1 per query)
-    approx_times: List[float] = []    # χρόνοι approximate search
-    true_times: List[float] = []      # χρόνοι true search
+    af_values: List[float] = []
+    recall_values: List[float] = []
+    approx_times: List[float] = []
+    true_times: List[float] = []
 
-    output_path = "output_demo.txt"
-    with open(output_path, "w") as f:
-        for q_i, idx in enumerate(query_indices):
+    with open(args.output, "w") as f:
+        for idx in query_indices:
             q = X[idx]
             query_id = int(idx)
 
-            # --- Approximate search (Neural LSH) ---
+            # Approximate
             t0 = perf_counter()
             nn_idx_approx, nn_dist_approx, chosen_blocks = nlsh_knn_query(
                 index,
@@ -235,7 +241,7 @@ def main():
             t_approx = t1 - t0
             approx_times.append(t_approx)
 
-            # --- True search (brute-force) ---
+            # True
             t0 = perf_counter()
             nn_idx_true, nn_dist_true, r_neighbors = brute_force_knn_with_range(
                 X,
@@ -247,24 +253,25 @@ def main():
             t_true = t1 - t0
             true_times.append(t_true)
 
-            # --- AF για τον 1ο neighbor ---
-            if len(nn_dist_true) > 0:
+            # AF
+            if len(nn_dist_true) > 0 and len(nn_dist_approx) > 0:
                 true_best = float(nn_dist_true[0])
                 approx_best = float(nn_dist_approx[0])
                 if true_best > 1e-12:
                     af = approx_best / true_best
                 else:
-                    af = 1.0  # αν true_best ~ 0, ορίζουμε AF=1 για να αποφύγουμε division by zero
+                    af = 1.0
                 af_values.append(af)
 
-            # --- Recall@N για αυτό το query ---
+            # Recall@N
             true_set = set(nn_idx_true.tolist())
             approx_set = set(nn_idx_approx.tolist())
             overlap = len(true_set & approx_set)
-            recall_q = overlap / min(N, len(true_set)) if len(true_set) > 0 else 0.0
+            denom = min(N, len(true_set)) if len(true_set) > 0 else 1
+            recall_q = overlap / denom
             recall_values.append(recall_q)
 
-            # --- Γράψιμο αποτελεσμάτων αυτού του query στο αρχείο ---
+            # Write per-query results
             write_query_result(
                 f,
                 METHOD_NAME,
@@ -275,16 +282,13 @@ def main():
                 nn_dist_true,
                 r_neighbors,
             )
-
-            # Προαιρετικά, κενή γραμμή ανάμεσα στα queries
             print("", file=f)
 
-        # --- Συγκεντρωτικά metrics στο τέλος του αρχείου ---
+        # Summaries
         avg_af = sum(af_values) / len(af_values) if af_values else 0.0
         avg_recall = sum(recall_values) / len(recall_values) if recall_values else 0.0
         avg_t_approx = sum(approx_times) / len(approx_times) if approx_times else 0.0
         avg_t_true = sum(true_times) / len(true_times) if true_times else 0.0
-
         total_approx_time = sum(approx_times)
         qps = n_queries / total_approx_time if total_approx_time > 0 else 0.0
 
@@ -294,7 +298,7 @@ def main():
         print(f"tApproximateAverage: {avg_t_approx}", file=f)
         print(f"tTrueAverage: {avg_t_true}", file=f)
 
-    print(f"Demo search finished. Results written to: {output_path}")
+    print(f"Demo search finished. Results written to: {args.output}")
 
 
 if __name__ == "__main__":
