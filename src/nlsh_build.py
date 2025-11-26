@@ -8,6 +8,7 @@ from collections import Counter
 from typing import List, Dict, Any, Sequence
 
 from src.utils.data_pars_from_libs import load_mnist
+# from src.utils.data_pars_from_libs import load_dataset
 from src.graph.part_by_kahip import kahip_partition
 from src.models.mlp import BlockMLP, train_block_mlp
 
@@ -106,6 +107,7 @@ def build_inverted_lists(blocks: np.ndarray, nblocks: int) -> List[List[int]]:
 
 
 def build_nlsh_index_mnist(
+    data_root: str = "./data",
     n: int = 2000,
     k: int = 10,
     nblocks: int = 16,
@@ -150,8 +152,8 @@ def build_nlsh_index_mnist(
           - "model": trained BlockMLP instance.
     """
     # 1) Load MNIST subset
-    print("Loading MNIST...")
-    X = load_mnist("./data", normalize=True)  # (60000, 784), [0,1]
+    print(f"Loading MNIST from {data_root}...")
+    X = load_mnist(data_root, normalize=True)  # (60000, 784), [0,1]
     X = X[:n]
     n_samples, dim = X.shape
     print(f"Using subset: n={n_samples}, dim={dim}")
@@ -224,6 +226,15 @@ def build_nlsh_index_mnist(
 def parse_args_build():
     parser = argparse.ArgumentParser(
         description="Build Neural LSH index (demo: MNIST subset)."
+    )
+
+    # Πού βρίσκεται / θα κατέβει το dataset
+    parser.add_argument(
+        "-d",
+        "--data-root",
+        type=str,
+        default="./data",
+        help="Root directory where the dataset (MNIST) is stored/downloaded (default: ./data)",
     )
 
     # Που θα σωθεί το index
@@ -302,6 +313,7 @@ def main():
         )
 
     print("Building Neural LSH index (MNIST demo) with:")
+    print(f"  data_root = {args.data_root}")
     print(f"  n       = {args.n}")
     print(f"  k       = {args.k}")
     print(f"  blocks  = {args.blocks}")
@@ -312,6 +324,7 @@ def main():
 
 
     index = build_nlsh_index_mnist(
+        data_root=args.data_root,
         n=args.n,
         k=args.k,
         nblocks=args.blocks,
