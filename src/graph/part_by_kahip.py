@@ -2,7 +2,11 @@ import numpy as np
 from typing import Tuple, List
 import kahip
 
-from .build_knn import build_knn_graph
+from .build_knn import (
+    build_knn_graph_sklearn,
+    build_knn_graph_cpp,
+)
+
 
 
 def convert_to_weighted_undirected(
@@ -146,41 +150,59 @@ def build_weighted_knn_csr(
     X: np.ndarray,
     k: int,
     metric: str = "euclidean",
-) -> Tuple[List[int], List[int], List[int], List[int]]:
+    use_cpp: bool = False,
+    cpp_params: dict = None,
+):
     """
-    From data X -> directed k-NN → undirected weighted graph → CSR.
+    Build weighted k-NN graph → convert to CSR.
+    Can use sklearn (exact) or C++ (approximate).
 
-    Entry
-    -----
-    X : np.ndarray, shape (n, d)
-        Input dataset.
-    k : int
-        Number of neighbors for the k-NN graph.
-    metric : str
-        Distance metric for k-NN (e.g. "euclidean").
+    Parameters
+    ----------
+    use_cpp : bool
+        If True → run the C++ executable to build KNN graph.
+        If False → use sklearn brute force.
 
-    Exit
-    ----
-    vwgt : List[int]
-        Vertex weights.
-    xadj : List[int]
-        CSR row pointer.
-    adjcwgt : List[int]
-        CSR edge weights.
-    adjncy : List[int]
-        CSR neighbor indices (0-based).
+    cpp_params : dict
+        {
+            "exe_path": ".../search",
+            "data_path": "...",
+            "data_type": "mnist" | "sift",
+            "index_path": "knn.bin",
+            "method": "ivf" | "cube" | "lsh" | "pq",
+            "extra_args": [...]
+        }
     """
-    knn_indices, _ = build_knn_graph(
-        X,
-        k=k,
-        metric=metric,
-        return_distances=False,
-    )
 
+    # -------------------------------------
+    # 1️⃣ Choose Python sklearn or C++ ANN
+    # -------------------------------------
+    if use_cpp:
+        if cpp_params is None:
+            raise ValueError("cpp_params must be provided if use_cpp=True")
+
+        knn_indices = build_knn_graph_cpp(
+            exe_path=cpp_params["exe_path"],
+            data_path=cpp_params["data_path"],
+            data_type=cpp_params["data_type"],
+            K=k,
+            index_path=cpp_params["index_path"],
+            method=cpp_params.get("method", "ivf"),
+            extra_args=cpp_params.get("extra_args", None),
+        )
+    else:
+        knn_indices, _ = build_knn_graph_sklearn(
+            X,
+            k=k,
+            metric=metric,
+            return_distances=False,
+        )
+
+    #Build weighted + symmetric graph
     adj_lists, w_lists = convert_to_weighted_undirected(knn_indices)
-    vwgt, xadj, adjcwgt, adjncy = convert_adjacency_to_csr(adj_lists, w_lists)
 
-    return vwgt, xadj, adjcwgt, adjncy
+    #Convert to CSR
+    return convert_adjacency_to_csr(adj_lists, w_lists)
 
 
 def kahip_partition(
@@ -192,6 +214,8 @@ def kahip_partition(
     metric: str = "euclidean",
     mode: int = 2,  # STRONG
     suppress_output: bool = True,
+    use_cpp: bool = False,
+    cpp_params: dict = None,
 ):
     """
     Build a weighted k-NN graph from X, convert it to CSR, and run KaHIP.
@@ -222,10 +246,12 @@ def kahip_partition(
     blocks : List[int]
         blocks[i] ∈ {0, ..., nblocks-1} is the part assignment of node i.
     """
-    vwgt, xadj, adjcwgt, adjncy = build_weighted_knn_csr(
+    vwgt, xadj, adjcwgt, adjncy = build_weighted_knn_csr (
         X,
         k=k,
         metric=metric,
+        use_cpp=use_cpp
+        , cpp_params=cpp_params
     )
 
     supress_output = 1 if suppress_output else 0  # note spelling in kahip
