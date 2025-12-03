@@ -7,10 +7,10 @@ import argparse
 from collections import Counter
 from typing import List, Dict, Any, Sequence
 
-from src.utils.data_pars_from_libs import load_mnist
-# from src.utils.data_pars_from_libs import load_dataset
+from src.utils.data_pars_from_libs import load_dataset
 from src.graph.part_by_kahip import kahip_partition
 from src.models.mlp import BlockMLP, train_block_mlp
+
 
 def save_nlsh_index(index, out_dir: str):
     """
@@ -84,17 +84,7 @@ def build_inverted_lists(blocks: np.ndarray, nblocks: int) -> List[List[int]]:
     """
     Build inverted lists from block assignments.
 
-    Parameters
-    ----------
-    blocks : np.ndarray, shape (n,)
-        Block assignment for each point, values in {0, ..., nblocks-1}.
-    nblocks : int
-        Number of blocks.
-
-    Returns
-    -------
-    inv_lists : List[List[int]]
-        inv_lists[b] = list of indices i such that blocks[i] == b.
+    blocks[i] = block id of point i.
     """
     inv_lists: List[List[int]] = [[] for _ in range(nblocks)]
     n = blocks.shape[0]
@@ -106,8 +96,9 @@ def build_inverted_lists(blocks: np.ndarray, nblocks: int) -> List[List[int]]:
     return inv_lists
 
 
-def build_nlsh_index_mnist(
-    data_root: str = "./data",
+def build_nlsh_index(
+    data_root: str,
+    data_type: str,
     n: int = 2000,
     k: int = 10,
     nblocks: int = 16,
@@ -117,45 +108,36 @@ def build_nlsh_index_mnist(
     lr: float = 1e-3,
 ) -> Dict[str, Any]:
     """
-    Build a first Neural LSH index on a subset of MNIST.
+    Build a Neural LSH index on a subset of a dataset (MNIST or SIFT).
 
     Steps:
-      1) Load MNIST and keep first n points.
+      1) Load dataset (MNIST / SIFT) and keep first n points.
       2) Compute KaHIP partition (blocks).
       3) Train BlockMLP to predict blocks from x.
       4) Build inverted lists (block -> list of indices).
 
-    Parameters
-    ----------
-    n : int
-        Number of MNIST samples to use (subset).
-    k : int
-        Number of neighbors in k-NN graph (used inside KaHIP pipeline).
-    nblocks : int
-        Number of KaHIP blocks (classes for MLP).
-    hidden_dims : Sequence[int]
-        Hidden layer sizes for the MLP.
-    num_epochs : int
-        Training epochs for the MLP.
-    batch_size : int
-        Batch size for training.
-    lr : float
-        Learning rate.
-
     Returns
     -------
     index : Dict[str, Any]
-        A dictionary containing:
-          - "X": np.ndarray of shape (n, d), the vectors.
-          - "blocks": np.ndarray of shape (n,), block assignments.
-          - "inv_lists": List[List[int]], inverted lists per block.
-          - "model": trained BlockMLP instance.
+        "X", "blocks", "inv_lists", "model"
     """
-    # 1) Load MNIST subset
-    print(f"Loading MNIST from {data_root}...")
-    X = load_mnist(data_root, normalize=True)  # (60000, 784), [0,1]
-    X = X[:n]
-    n_samples, dim = X.shape
+    data_type = data_type.lower()
+
+    # 1) Load dataset
+    print(f"Loading {data_type.upper()} from {data_root}...")
+    # Για MNIST τυπικά normalize=True (pixels in [0,1]),
+    # για SIFT μπορούμε να αφήσουμε normalize=False εκτός αν θέλουμε ρητά L2-normalization.
+    normalize = (data_type == "mnist")
+
+    X_all = load_dataset(data_root, data_type, normalize=normalize)
+    n_total, dim = X_all.shape
+
+    if n > n_total:
+        print(f"Requested n={n} but dataset has only {n_total} points. Using n={n_total}.")
+        n = n_total
+
+    X = X_all[:n]
+    n_samples = n
     print(f"Using subset: n={n_samples}, dim={dim}")
 
     # 2) KaHIP partition
@@ -175,15 +157,15 @@ def build_nlsh_index_mnist(
     blocks = np.array(blocks, dtype=np.int64)
     assert blocks.shape[0] == n_samples
 
-    # Show block distribution
+    # Block sizes
     counts = Counter(blocks.tolist())
     print("\nBlock sizes:")
     for b in range(nblocks):
         print(f"  block {b:2d}: {counts.get(b, 0)} points")
 
-    # 3) Prepare PyTorch tensors and train MLP
-    X_t = torch.from_numpy(X)        # (n, d), float32
-    y_t = torch.from_numpy(blocks)   # (n,), int64
+    # 3) Train MLP
+    X_t = torch.from_numpy(X)        # (n, d)
+    y_t = torch.from_numpy(blocks)   # (n,)
 
     model = BlockMLP(
         input_dim=dim,
@@ -204,16 +186,11 @@ def build_nlsh_index_mnist(
     # 4) Build inverted lists
     print("\nBuilding inverted lists...")
     inv_lists = build_inverted_lists(blocks, nblocks=nblocks)
-
-    # Sanity check: total length of lists should be n_samples
     total_len = sum(len(lst) for lst in inv_lists)
     print(f"Total points in inverted lists: {total_len} (expected {n_samples})")
-
-    # Show a few example block contents
     for b in range(min(4, nblocks)):
         print(f"  Block {b}: {len(inv_lists[b])} points, first 10 indices: {inv_lists[b][:10]}")
 
-    # Pack everything into a dictionary (later we can save these to disk)
     index = {
         "X": X,
         "blocks": blocks,
@@ -225,34 +202,25 @@ def build_nlsh_index_mnist(
 
 def parse_args_build():
     parser = argparse.ArgumentParser(
-        description="Build Neural LSH index (demo: MNIST subset)."
+        description="Build Neural LSH index (MNIST or SIFT subset)."
     )
 
-    # Πού βρίσκεται / θα κατέβει το dataset
+    # Πού είναι τα data (για MNIST ή SIFT)
     parser.add_argument(
         "-d",
         "--data-root",
         type=str,
         default="./data",
-        help="Root directory where the dataset (MNIST) is stored/downloaded (default: ./data)",
+        help="Dataset root directory (default: ./data)",
     )
 
-    # Που θα σωθεί το index
-    parser.add_argument(
-        "-i",
-        "--index-dir",
-        type=str,
-        default="indices/mnist_nlsh",
-        help="Directory to store the Neural LSH index (default: indices/mnist_nlsh)",
-    )
-
-    # Τύπος dataset (προς το παρόν μόνο mnist demo)
+    # Τύπος dataset
     parser.add_argument(
         "-type",
         "--data-type",
         type=str,
         default="mnist",
-        help="Data type (currently only 'mnist' demo is implemented).",
+        help="Data type: 'mnist' or 'sift'.",
     )
 
     # Πόσα points από το dataset
@@ -260,7 +228,7 @@ def parse_args_build():
         "--n",
         type=int,
         default=2000,
-        help="Number of points to use from the dataset (MNIST demo).",
+        help="Number of points to use from the dataset (subset).",
     )
 
     # k για k-NN graph
@@ -301,30 +269,34 @@ def parse_args_build():
         help="Learning rate for MLP optimizer (default: 1e-3).",
     )
 
+    parser.add_argument(
+        "-i",
+        "--index-dir",
+        type=str,
+        default="indices/nlsh_index",
+        help="Directory to store the Neural LSH index.",
+    )
+
     return parser.parse_args()
 
 
 def main():
     args = parse_args_build()
 
-    if args.data_type != "mnist":
-        raise NotImplementedError(
-            f"Currently only 'mnist' demo is implemented, got type={args.data_type}"
-        )
-
-    print("Building Neural LSH index (MNIST demo) with:")
+    print("Building Neural LSH index with:")
     print(f"  data_root = {args.data_root}")
-    print(f"  n       = {args.n}")
-    print(f"  k       = {args.k}")
-    print(f"  blocks  = {args.blocks}")
-    print(f"  epochs  = {args.epochs}")
-    print(f"  batch   = {args.batch_size}")
-    print(f"  lr      = {args.lr}")
-    print(f"  out_dir = {args.index_dir}")
+    print(f"  data_type = {args.data_type}")
+    print(f"  n         = {args.n}")
+    print(f"  k         = {args.k}")
+    print(f"  blocks    = {args.blocks}")
+    print(f"  epochs    = {args.epochs}")
+    print(f"  batch     = {args.batch_size}")
+    print(f"  lr        = {args.lr}")
+    print(f"  out_dir   = {args.index_dir}")
 
-
-    index = build_nlsh_index_mnist(
+    index = build_nlsh_index(
         data_root=args.data_root,
+        data_type=args.data_type,
         n=args.n,
         k=args.k,
         nblocks=args.blocks,
