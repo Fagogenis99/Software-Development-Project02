@@ -73,9 +73,10 @@ def load_sift_fvecs(filename, c_cont=True):
 def load_dataset(data_root: str, data_type: str, normalize: bool = False):
     """
     Ενιαίο entrypoint για να φορτώνουμε datasets ανά τύπο.
-    Υποστηρίζει:
-      - 'mnist'  (μέσω torchvision)
-      - 'sift'   (μέσω .fvecs αρχείων, π.χ. sift_base.fvecs)
+
+    Υποστηρίζονται:
+      - "mnist": μέσω torchvision, επιστρέφει (60000, 784)
+      - "sift" : φορτώνει sift_base.fvecs από το data_root
     """
     data_type = data_type.lower()
     root = Path(data_root)
@@ -84,13 +85,14 @@ def load_dataset(data_root: str, data_type: str, normalize: bool = False):
         return load_mnist(data_root, normalize=normalize)
 
     elif data_type == "sift":
+        # Περιμένουμε να υπάρχει: <data_root>/sift_base.fvecs
         base_file = root / "sift_base.fvecs"
         if not base_file.is_file():
             raise FileNotFoundError(
                 f"expected sift_base.fvecs under {root}, but not found"
             )
 
-        x = load_sift_fvecs(str(base_file))
+        x = load_sift_fvecs(str(base_file))  # shape (n, 128), float32
 
         if normalize:
             norms = np.linalg.norm(x, axis=1, keepdims=True) + 1e-12
