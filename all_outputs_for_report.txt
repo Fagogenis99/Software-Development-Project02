@@ -1,0 +1,1800 @@
+NeuralLSH [Neural LSH]
+Query: 405
+Nearest neighbor-1: 405
+distanceApproximate: 0.0
+distanceTrue: 0.0
+Nearest neighbor-2: 341
+distanceApproximate: 4.293673515319824
+distanceTrue: 4.293673515319824
+Nearest neighbor-3: 281
+distanceApproximate: 5.235844612121582
+distanceTrue: 5.235844612121582
+Nearest neighbor-4: 1791
+distanceApproximate: 5.861114978790283
+distanceTrue: 5.861114978790283
+Nearest neighbor-5: 235
+distanceApproximate: 5.866014003753662
+distanceTrue: 5.866014003753662
+Nearest neighbor-6: 1603
+distanceApproximate: 6.024424076080322
+distanceTrue: 6.024424076080322
+Nearest neighbor-7: 321
+distanceApproximate: 6.197272300720215
+distanceTrue: 6.197272300720215
+Nearest neighbor-8: 361
+distanceApproximate: 6.277795791625977
+distanceTrue: 6.277795791625977
+Nearest neighbor-9: 157
+distanceApproximate: 6.352247714996338
+distanceTrue: 6.352247714996338
+Nearest neighbor-10: 107
+distanceApproximate: 6.5249528884887695
+distanceTrue: 6.5249528884887695
+R-near neighbors:
+405
+
+NeuralLSH [Neural LSH]
+Query: 1190
+Nearest neighbor-1: 1190
+distanceApproximate: 0.0
+distanceTrue: 0.0
+Nearest neighbor-2: 770
+distanceApproximate: 5.778454780578613
+distanceTrue: 5.778454780578613
+Nearest neighbor-3: 1916
+distanceApproximate: 5.989931583404541
+distanceTrue: 5.989931583404541
+Nearest neighbor-4: 260
+distanceApproximate: 6.582006931304932
+distanceTrue: 6.582006931304932
+Nearest neighbor-5: 506
+distanceApproximate: 7.163246154785156
+distanceTrue: 7.163246154785156
+Nearest neighbor-6: 754
+distanceApproximate: 7.771997451782227
+distanceTrue: 7.682598114013672
+Nearest neighbor-7: 778
+distanceApproximate: 7.950864315032959
+distanceTrue: 7.704482555389404
+Nearest neighbor-8: 412
+distanceApproximate: 8.068331718444824
+distanceTrue: 7.746721267700195
+Nearest neighbor-9: 1088
+distanceApproximate: 8.099255561828613
+distanceTrue: 7.756081581115723
+Nearest neighbor-10: 1732
+distanceApproximate: 8.169386863708496
+distanceTrue: 7.771997451782227
+R-near neighbors:
+1190
+
+NeuralLSH [Neural LSH]
+Query: 1132
+Nearest neighbor-1: 1132
+distanceApproximate: 0.0
+distanceTrue: 0.0
+Nearest neighbor-2: 270
+distanceApproximate: 2.3114144802093506
+distanceTrue: 2.3114144802093506
+Nearest neighbor-3: 1118
+distanceApproximate: 2.6861343383789062
+distanceTrue: 2.6861343383789062
+Nearest neighbor-4: 124
+distanceApproximate: 2.800595760345459
+distanceTrue: 2.800595760345459
+Nearest neighbor-5: 1458
+distanceApproximate: 2.8701462745666504
+distanceTrue: 2.8701462745666504
+Nearest neighbor-6: 152
+distanceApproximate: 3.100572347640991
+distanceTrue: 3.100572347640991
+Nearest neighbor-7: 1084
+distanceApproximate: 3.163408041000366
+distanceTrue: 3.163408041000366
+Nearest neighbor-8: 1012
+distanceApproximate: 3.2729244232177734
+distanceTrue: 3.2729244232177734
+Nearest neighbor-9: 450
+distanceApproximate: 3.3508052825927734
+distanceTrue: 3.3508052825927734
+Nearest neighbor-10: 1699
+distanceApproximate: 3.3668694496154785
+distanceTrue: 3.3668694496154785
+R-near neighbors:
+1132
+
+NeuralLSH [Neural LSH]
+Query: 731
+Nearest neighbor-1: 731
+distanceApproximate: 0.0
+distanceTrue: 0.0
+Nearest neighbor-2: 715
+distanceApproximate: 3.127152919769287
+distanceTrue: 3.127152919769287
+Nearest neighbor-3: 695
+distanceApproximate: 3.7155346870422363
+distanceTrue: 3.7155346870422363
+Nearest neighbor-4: 811
+distanceApproximate: 3.9452736377716064
+distanceTrue: 3.9452736377716064
+Nearest neighbor-5: 867
+distanceApproximate: 4.27379035949707
+distanceTrue: 4.27379035949707
+Nearest neighbor-6: 321
+distanceApproximate: 4.766772747039795
+distanceTrue: 4.766772747039795
+Nearest neighbor-7: 291
+distanceApproximate: 4.922471523284912
+distanceTrue: 4.922471523284912
+Nearest neighbor-8: 861
+distanceApproximate: 4.922652721405029
+distanceTrue: 4.922652721405029
+Nearest neighbor-9: 1603
+distanceApproximate: 4.982888221740723
+distanceTrue: 4.982888221740723
+Nearest neighbor-10: 327
+distanceApproximate: 5.056394100189209
+distanceTrue: 5.056394100189209
+R-near neighbors:
+731
+
+NeuralLSH [Neural LSH]
+Query: 1754
+Nearest neighbor-1: 1754
+distanceApproximate: 0.0
+distanceTrue: 0.0
+Nearest neighbor-2: 476
+distanceApproximate: 6.847402572631836
+distanceTrue: 6.847402572631836
+Nearest neighbor-3: 5
+distanceApproximate: 7.088996887207031
+distanceTrue: 7.088996887207031
+Nearest neighbor-4: 813
+distanceApproximate: 7.892274379730225
+distanceTrue: 7.892274379730225
+Nearest neighbor-5: 530
+distanceApproximate: 7.89633321762085
+distanceTrue: 7.89633321762085
+Nearest neighbor-6: 199
+distanceApproximate: 7.989156723022461
+distanceTrue: 7.989156723022461
+Nearest neighbor-7: 1299
+distanceApproximate: 8.06194019317627
+distanceTrue: 8.025908470153809
+Nearest neighbor-8: 1573
+distanceApproximate: 8.123779296875
+distanceTrue: 8.06194019317627
+Nearest neighbor-9: 635
+distanceApproximate: 8.150110244750977
+distanceTrue: 8.123779296875
+Nearest neighbor-10: 693
+distanceApproximate: 8.200028419494629
+distanceTrue: 8.14455795288086
+R-near neighbors:
+1754
+
+Average AF: 1.0
+Recall@N: 0.8800000000000001
+QPS: 85.83051789193227
+tApproximateAverage: 0.01165086760001941
+tTrueAverage: 0.008170342600033109
+NeuralLSH [Neural LSH]
+Query: 405
+Nearest neighbor-1: 405
+distanceApproximate: 0.0
+distanceTrue: 0.0
+Nearest neighbor-2: 341
+distanceApproximate: 4.293673515319824
+distanceTrue: 4.293673515319824
+Nearest neighbor-3: 281
+distanceApproximate: 5.235844612121582
+distanceTrue: 5.235844612121582
+Nearest neighbor-4: 1791
+distanceApproximate: 5.861114978790283
+distanceTrue: 5.861114978790283
+Nearest neighbor-5: 235
+distanceApproximate: 5.866014003753662
+distanceTrue: 5.866014003753662
+Nearest neighbor-6: 1603
+distanceApproximate: 6.024424076080322
+distanceTrue: 6.024424076080322
+Nearest neighbor-7: 321
+distanceApproximate: 6.197272300720215
+distanceTrue: 6.197272300720215
+Nearest neighbor-8: 361
+distanceApproximate: 6.277795791625977
+distanceTrue: 6.277795791625977
+Nearest neighbor-9: 157
+distanceApproximate: 6.352247714996338
+distanceTrue: 6.352247714996338
+Nearest neighbor-10: 107
+distanceApproximate: 6.5249528884887695
+distanceTrue: 6.5249528884887695
+R-near neighbors:
+405
+
+NeuralLSH [Neural LSH]
+Query: 1190
+Nearest neighbor-1: 1190
+distanceApproximate: 0.0
+distanceTrue: 0.0
+Nearest neighbor-2: 770
+distanceApproximate: 5.778454780578613
+distanceTrue: 5.778454780578613
+Nearest neighbor-3: 1916
+distanceApproximate: 5.989931583404541
+distanceTrue: 5.989931583404541
+Nearest neighbor-4: 260
+distanceApproximate: 6.582006931304932
+distanceTrue: 6.582006931304932
+Nearest neighbor-5: 506
+distanceApproximate: 7.163246154785156
+distanceTrue: 7.163246154785156
+Nearest neighbor-6: 1876
+distanceApproximate: 7.682598114013672
+distanceTrue: 7.682598114013672
+Nearest neighbor-7: 418
+distanceApproximate: 7.704482555389404
+distanceTrue: 7.704482555389404
+Nearest neighbor-8: 1888
+distanceApproximate: 8.081342697143555
+distanceTrue: 7.746721267700195
+Nearest neighbor-9: 1102
+distanceApproximate: 8.097074508666992
+distanceTrue: 7.756081581115723
+Nearest neighbor-10: 1662
+distanceApproximate: 8.210654258728027
+distanceTrue: 7.771997451782227
+R-near neighbors:
+1190
+
+NeuralLSH [Neural LSH]
+Query: 1132
+Nearest neighbor-1: 1132
+distanceApproximate: 0.0
+distanceTrue: 0.0
+Nearest neighbor-2: 270
+distanceApproximate: 2.3114144802093506
+distanceTrue: 2.3114144802093506
+Nearest neighbor-3: 1118
+distanceApproximate: 2.6861343383789062
+distanceTrue: 2.6861343383789062
+Nearest neighbor-4: 124
+distanceApproximate: 2.800595760345459
+distanceTrue: 2.800595760345459
+Nearest neighbor-5: 1458
+distanceApproximate: 2.8701462745666504
+distanceTrue: 2.8701462745666504
+Nearest neighbor-6: 152
+distanceApproximate: 3.100572347640991
+distanceTrue: 3.100572347640991
+Nearest neighbor-7: 1084
+distanceApproximate: 3.163408041000366
+distanceTrue: 3.163408041000366
+Nearest neighbor-8: 1012
+distanceApproximate: 3.2729244232177734
+distanceTrue: 3.2729244232177734
+Nearest neighbor-9: 450
+distanceApproximate: 3.3508052825927734
+distanceTrue: 3.3508052825927734
+Nearest neighbor-10: 1699
+distanceApproximate: 3.3668694496154785
+distanceTrue: 3.3668694496154785
+R-near neighbors:
+1132
+
+NeuralLSH [Neural LSH]
+Query: 731
+Nearest neighbor-1: 731
+distanceApproximate: 0.0
+distanceTrue: 0.0
+Nearest neighbor-2: 715
+distanceApproximate: 3.127152919769287
+distanceTrue: 3.127152919769287
+Nearest neighbor-3: 695
+distanceApproximate: 3.7155346870422363
+distanceTrue: 3.7155346870422363
+Nearest neighbor-4: 811
+distanceApproximate: 3.9452736377716064
+distanceTrue: 3.9452736377716064
+Nearest neighbor-5: 867
+distanceApproximate: 4.27379035949707
+distanceTrue: 4.27379035949707
+Nearest neighbor-6: 321
+distanceApproximate: 4.766772747039795
+distanceTrue: 4.766772747039795
+Nearest neighbor-7: 291
+distanceApproximate: 4.922471523284912
+distanceTrue: 4.922471523284912
+Nearest neighbor-8: 861
+distanceApproximate: 4.922652721405029
+distanceTrue: 4.922652721405029
+Nearest neighbor-9: 1603
+distanceApproximate: 4.982888221740723
+distanceTrue: 4.982888221740723
+Nearest neighbor-10: 327
+distanceApproximate: 5.056394100189209
+distanceTrue: 5.056394100189209
+R-near neighbors:
+731
+
+NeuralLSH [Neural LSH]
+Query: 1754
+Nearest neighbor-1: 1754
+distanceApproximate: 0.0
+distanceTrue: 0.0
+Nearest neighbor-2: 476
+distanceApproximate: 6.847402572631836
+distanceTrue: 6.847402572631836
+Nearest neighbor-3: 5
+distanceApproximate: 7.088996887207031
+distanceTrue: 7.088996887207031
+Nearest neighbor-4: 813
+distanceApproximate: 7.892274379730225
+distanceTrue: 7.892274379730225
+Nearest neighbor-5: 199
+distanceApproximate: 7.989156723022461
+distanceTrue: 7.89633321762085
+Nearest neighbor-6: 1299
+distanceApproximate: 8.06194019317627
+distanceTrue: 7.989156723022461
+Nearest neighbor-7: 1573
+distanceApproximate: 8.123779296875
+distanceTrue: 8.025908470153809
+Nearest neighbor-8: 1194
+distanceApproximate: 8.14455795288086
+distanceTrue: 8.06194019317627
+Nearest neighbor-9: 635
+distanceApproximate: 8.150110244750977
+distanceTrue: 8.123779296875
+Nearest neighbor-10: 693
+distanceApproximate: 8.200028419494629
+distanceTrue: 8.14455795288086
+R-near neighbors:
+1754
+
+Average AF: 1.0
+Recall@N: 0.9
+QPS: 423.714234916273
+tApproximateAverage: 0.0023600812000040606
+tTrueAverage: 0.0066920694000145884
+NeuralLSH [Neural LSH]
+Query: 405
+Nearest neighbor-1: 405
+distanceApproximate: 0.0
+distanceTrue: 0.0
+Nearest neighbor-2: 341
+distanceApproximate: 4.293673515319824
+distanceTrue: 4.293673515319824
+Nearest neighbor-3: 281
+distanceApproximate: 5.235844612121582
+distanceTrue: 5.235844612121582
+Nearest neighbor-4: 1791
+distanceApproximate: 5.861114978790283
+distanceTrue: 5.861114978790283
+Nearest neighbor-5: 235
+distanceApproximate: 5.866014003753662
+distanceTrue: 5.866014003753662
+Nearest neighbor-6: 1603
+distanceApproximate: 6.024424076080322
+distanceTrue: 6.024424076080322
+Nearest neighbor-7: 321
+distanceApproximate: 6.197272300720215
+distanceTrue: 6.197272300720215
+Nearest neighbor-8: 361
+distanceApproximate: 6.277795791625977
+distanceTrue: 6.277795791625977
+Nearest neighbor-9: 157
+distanceApproximate: 6.352247714996338
+distanceTrue: 6.352247714996338
+Nearest neighbor-10: 107
+distanceApproximate: 6.5249528884887695
+distanceTrue: 6.5249528884887695
+R-near neighbors:
+405
+
+NeuralLSH [Neural LSH]
+Query: 1190
+Nearest neighbor-1: 1190
+distanceApproximate: 0.0
+distanceTrue: 0.0
+Nearest neighbor-2: 770
+distanceApproximate: 5.778454780578613
+distanceTrue: 5.778454780578613
+Nearest neighbor-3: 1916
+distanceApproximate: 5.989931583404541
+distanceTrue: 5.989931583404541
+Nearest neighbor-4: 260
+distanceApproximate: 6.582006931304932
+distanceTrue: 6.582006931304932
+Nearest neighbor-5: 506
+distanceApproximate: 7.163246154785156
+distanceTrue: 7.163246154785156
+Nearest neighbor-6: 418
+distanceApproximate: 7.704482555389404
+distanceTrue: 7.682598114013672
+Nearest neighbor-7: 1022
+distanceApproximate: 7.756081581115723
+distanceTrue: 7.704482555389404
+Nearest neighbor-8: 1888
+distanceApproximate: 8.081342697143555
+distanceTrue: 7.746721267700195
+Nearest neighbor-9: 1770
+distanceApproximate: 8.186617851257324
+distanceTrue: 7.756081581115723
+Nearest neighbor-10: 268
+distanceApproximate: 8.192265510559082
+distanceTrue: 7.771997451782227
+R-near neighbors:
+1190
+
+NeuralLSH [Neural LSH]
+Query: 1132
+Nearest neighbor-1: 1132
+distanceApproximate: 0.0
+distanceTrue: 0.0
+Nearest neighbor-2: 270
+distanceApproximate: 2.3114144802093506
+distanceTrue: 2.3114144802093506
+Nearest neighbor-3: 1118
+distanceApproximate: 2.6861343383789062
+distanceTrue: 2.6861343383789062
+Nearest neighbor-4: 124
+distanceApproximate: 2.800595760345459
+distanceTrue: 2.800595760345459
+Nearest neighbor-5: 1458
+distanceApproximate: 2.8701462745666504
+distanceTrue: 2.8701462745666504
+Nearest neighbor-6: 152
+distanceApproximate: 3.100572347640991
+distanceTrue: 3.100572347640991
+Nearest neighbor-7: 1012
+distanceApproximate: 3.2729244232177734
+distanceTrue: 3.163408041000366
+Nearest neighbor-8: 450
+distanceApproximate: 3.3508052825927734
+distanceTrue: 3.2729244232177734
+Nearest neighbor-9: 1699
+distanceApproximate: 3.3668694496154785
+distanceTrue: 3.3508052825927734
+Nearest neighbor-10: 231
+distanceApproximate: 3.495917320251465
+distanceTrue: 3.3668694496154785
+R-near neighbors:
+1132
+
+NeuralLSH [Neural LSH]
+Query: 731
+Nearest neighbor-1: 731
+distanceApproximate: 0.0
+distanceTrue: 0.0
+Nearest neighbor-2: 715
+distanceApproximate: 3.127152919769287
+distanceTrue: 3.127152919769287
+Nearest neighbor-3: 695
+distanceApproximate: 3.7155346870422363
+distanceTrue: 3.7155346870422363
+Nearest neighbor-4: 811
+distanceApproximate: 3.9452736377716064
+distanceTrue: 3.9452736377716064
+Nearest neighbor-5: 867
+distanceApproximate: 4.27379035949707
+distanceTrue: 4.27379035949707
+Nearest neighbor-6: 321
+distanceApproximate: 4.766772747039795
+distanceTrue: 4.766772747039795
+Nearest neighbor-7: 291
+distanceApproximate: 4.922471523284912
+distanceTrue: 4.922471523284912
+Nearest neighbor-8: 861
+distanceApproximate: 4.922652721405029
+distanceTrue: 4.922652721405029
+Nearest neighbor-9: 1603
+distanceApproximate: 4.982888221740723
+distanceTrue: 4.982888221740723
+Nearest neighbor-10: 327
+distanceApproximate: 5.056394100189209
+distanceTrue: 5.056394100189209
+R-near neighbors:
+731
+
+NeuralLSH [Neural LSH]
+Query: 1754
+Nearest neighbor-1: 1754
+distanceApproximate: 0.0
+distanceTrue: 0.0
+Nearest neighbor-2: 476
+distanceApproximate: 6.847402572631836
+distanceTrue: 6.847402572631836
+Nearest neighbor-3: 5
+distanceApproximate: 7.088996887207031
+distanceTrue: 7.088996887207031
+Nearest neighbor-4: 813
+distanceApproximate: 7.892274379730225
+distanceTrue: 7.892274379730225
+Nearest neighbor-5: 199
+distanceApproximate: 7.989156723022461
+distanceTrue: 7.89633321762085
+Nearest neighbor-6: 1299
+distanceApproximate: 8.06194019317627
+distanceTrue: 7.989156723022461
+Nearest neighbor-7: 693
+distanceApproximate: 8.200028419494629
+distanceTrue: 8.025908470153809
+Nearest neighbor-8: 1881
+distanceApproximate: 8.298042297363281
+distanceTrue: 8.06194019317627
+Nearest neighbor-9: 1048
+distanceApproximate: 8.436308860778809
+distanceTrue: 8.123779296875
+Nearest neighbor-10: 159
+distanceApproximate: 8.461382865905762
+distanceTrue: 8.14455795288086
+R-near neighbors:
+1754
+
+Average AF: 1.0
+Recall@N: 0.8400000000000001
+QPS: 658.6066386094215
+tApproximateAverage: 0.001518357000031756
+tTrueAverage: 0.004709902200011129
+NeuralLSH [Neural LSH]
+Query: 405
+Nearest neighbor-1: 405
+distanceApproximate: 0.0
+distanceTrue: 0.0
+Nearest neighbor-2: 341
+distanceApproximate: 4.293673515319824
+distanceTrue: 4.293673515319824
+Nearest neighbor-3: 281
+distanceApproximate: 5.235844612121582
+distanceTrue: 5.235844612121582
+Nearest neighbor-4: 1791
+distanceApproximate: 5.861114978790283
+distanceTrue: 5.861114978790283
+Nearest neighbor-5: 235
+distanceApproximate: 5.866014003753662
+distanceTrue: 5.866014003753662
+Nearest neighbor-6: 1603
+distanceApproximate: 6.024424076080322
+distanceTrue: 6.024424076080322
+Nearest neighbor-7: 321
+distanceApproximate: 6.197272300720215
+distanceTrue: 6.197272300720215
+Nearest neighbor-8: 361
+distanceApproximate: 6.277795791625977
+distanceTrue: 6.277795791625977
+Nearest neighbor-9: 157
+distanceApproximate: 6.352247714996338
+distanceTrue: 6.352247714996338
+Nearest neighbor-10: 107
+distanceApproximate: 6.5249528884887695
+distanceTrue: 6.5249528884887695
+R-near neighbors:
+405
+
+NeuralLSH [Neural LSH]
+Query: 1190
+Nearest neighbor-1: 1190
+distanceApproximate: 0.0
+distanceTrue: 0.0
+Nearest neighbor-2: 770
+distanceApproximate: 5.778454780578613
+distanceTrue: 5.778454780578613
+Nearest neighbor-3: 1916
+distanceApproximate: 5.989931583404541
+distanceTrue: 5.989931583404541
+Nearest neighbor-4: 260
+distanceApproximate: 6.582006931304932
+distanceTrue: 6.582006931304932
+Nearest neighbor-5: 506
+distanceApproximate: 7.163246154785156
+distanceTrue: 7.163246154785156
+Nearest neighbor-6: 1876
+distanceApproximate: 7.682598114013672
+distanceTrue: 7.682598114013672
+Nearest neighbor-7: 418
+distanceApproximate: 7.704482555389404
+distanceTrue: 7.704482555389404
+Nearest neighbor-8: 1888
+distanceApproximate: 8.081342697143555
+distanceTrue: 7.746721267700195
+Nearest neighbor-9: 1662
+distanceApproximate: 8.210654258728027
+distanceTrue: 7.756081581115723
+Nearest neighbor-10: 879
+distanceApproximate: 8.251688957214355
+distanceTrue: 7.771997451782227
+R-near neighbors:
+1190
+
+NeuralLSH [Neural LSH]
+Query: 1132
+Nearest neighbor-1: 1132
+distanceApproximate: 0.0
+distanceTrue: 0.0
+Nearest neighbor-2: 270
+distanceApproximate: 2.3114144802093506
+distanceTrue: 2.3114144802093506
+Nearest neighbor-3: 1118
+distanceApproximate: 2.6861343383789062
+distanceTrue: 2.6861343383789062
+Nearest neighbor-4: 124
+distanceApproximate: 2.800595760345459
+distanceTrue: 2.800595760345459
+Nearest neighbor-5: 1458
+distanceApproximate: 2.8701462745666504
+distanceTrue: 2.8701462745666504
+Nearest neighbor-6: 152
+distanceApproximate: 3.100572347640991
+distanceTrue: 3.100572347640991
+Nearest neighbor-7: 1084
+distanceApproximate: 3.163408041000366
+distanceTrue: 3.163408041000366
+Nearest neighbor-8: 1012
+distanceApproximate: 3.2729244232177734
+distanceTrue: 3.2729244232177734
+Nearest neighbor-9: 450
+distanceApproximate: 3.3508052825927734
+distanceTrue: 3.3508052825927734
+Nearest neighbor-10: 1699
+distanceApproximate: 3.3668694496154785
+distanceTrue: 3.3668694496154785
+R-near neighbors:
+1132
+
+NeuralLSH [Neural LSH]
+Query: 731
+Nearest neighbor-1: 731
+distanceApproximate: 0.0
+distanceTrue: 0.0
+Nearest neighbor-2: 715
+distanceApproximate: 3.127152919769287
+distanceTrue: 3.127152919769287
+Nearest neighbor-3: 695
+distanceApproximate: 3.7155346870422363
+distanceTrue: 3.7155346870422363
+Nearest neighbor-4: 811
+distanceApproximate: 3.9452736377716064
+distanceTrue: 3.9452736377716064
+Nearest neighbor-5: 867
+distanceApproximate: 4.27379035949707
+distanceTrue: 4.27379035949707
+Nearest neighbor-6: 321
+distanceApproximate: 4.766772747039795
+distanceTrue: 4.766772747039795
+Nearest neighbor-7: 291
+distanceApproximate: 4.922471523284912
+distanceTrue: 4.922471523284912
+Nearest neighbor-8: 861
+distanceApproximate: 4.922652721405029
+distanceTrue: 4.922652721405029
+Nearest neighbor-9: 1603
+distanceApproximate: 4.982888221740723
+distanceTrue: 4.982888221740723
+Nearest neighbor-10: 327
+distanceApproximate: 5.056394100189209
+distanceTrue: 5.056394100189209
+R-near neighbors:
+731
+
+NeuralLSH [Neural LSH]
+Query: 1754
+Nearest neighbor-1: 1754
+distanceApproximate: 0.0
+distanceTrue: 0.0
+Nearest neighbor-2: 476
+distanceApproximate: 6.847402572631836
+distanceTrue: 6.847402572631836
+Nearest neighbor-3: 5
+distanceApproximate: 7.088996887207031
+distanceTrue: 7.088996887207031
+Nearest neighbor-4: 813
+distanceApproximate: 7.892274379730225
+distanceTrue: 7.892274379730225
+Nearest neighbor-5: 199
+distanceApproximate: 7.989156723022461
+distanceTrue: 7.89633321762085
+Nearest neighbor-6: 1299
+distanceApproximate: 8.06194019317627
+distanceTrue: 7.989156723022461
+Nearest neighbor-7: 1573
+distanceApproximate: 8.123779296875
+distanceTrue: 8.025908470153809
+Nearest neighbor-8: 1194
+distanceApproximate: 8.14455795288086
+distanceTrue: 8.06194019317627
+Nearest neighbor-9: 635
+distanceApproximate: 8.150110244750977
+distanceTrue: 8.123779296875
+Nearest neighbor-10: 693
+distanceApproximate: 8.200028419494629
+distanceTrue: 8.14455795288086
+R-near neighbors:
+1754
+
+Average AF: 1.0
+Recall@N: 0.9
+QPS: 91.82771870646742
+tApproximateAverage: 0.010889958000552724
+tTrueAverage: 0.019864562999646295
+NeuralLSH [Neural LSH]
+Query: 19134
+Nearest neighbor-1: 19134
+distanceApproximate: 0.0
+distanceTrue: 0.0
+Nearest neighbor-2: 18323
+distanceApproximate: 83.81526947021484
+distanceTrue: 83.81526947021484
+Nearest neighbor-3: 17702
+distanceApproximate: 124.37041473388672
+distanceTrue: 124.37041473388672
+Nearest neighbor-4: 17467
+distanceApproximate: 257.274169921875
+distanceTrue: 257.274169921875
+Nearest neighbor-5: 4044
+distanceApproximate: 291.1236877441406
+distanceTrue: 291.1236877441406
+Nearest neighbor-6: 1921
+distanceApproximate: 291.3554382324219
+distanceTrue: 291.3554382324219
+Nearest neighbor-7: 16191
+distanceApproximate: 302.1357421875
+distanceTrue: 302.1357421875
+Nearest neighbor-8: 16387
+distanceApproximate: 302.5293273925781
+distanceTrue: 302.5293273925781
+Nearest neighbor-9: 14758
+distanceApproximate: 305.75970458984375
+distanceTrue: 305.75970458984375
+Nearest neighbor-10: 16931
+distanceApproximate: 309.3832702636719
+distanceTrue: 309.3832702636719
+R-near neighbors:
+19134
+
+NeuralLSH [Neural LSH]
+Query: 4981
+Nearest neighbor-1: 4981
+distanceApproximate: 0.0
+distanceTrue: 0.0
+Nearest neighbor-2: 4476
+distanceApproximate: 182.39517211914062
+distanceTrue: 182.39517211914062
+Nearest neighbor-3: 4724
+distanceApproximate: 202.52407836914062
+distanceTrue: 202.52407836914062
+Nearest neighbor-4: 4495
+distanceApproximate: 217.20957946777344
+distanceTrue: 217.20957946777344
+Nearest neighbor-5: 4793
+distanceApproximate: 231.25526428222656
+distanceTrue: 220.03863525390625
+Nearest neighbor-6: 4547
+distanceApproximate: 232.61557006835938
+distanceTrue: 224.39251708984375
+Nearest neighbor-7: 4650
+distanceApproximate: 232.66929626464844
+distanceTrue: 231.25526428222656
+Nearest neighbor-8: 4507
+distanceApproximate: 233.37095642089844
+distanceTrue: 232.61557006835938
+Nearest neighbor-9: 18996
+distanceApproximate: 236.83116149902344
+distanceTrue: 232.66929626464844
+Nearest neighbor-10: 4779
+distanceApproximate: 241.43943786621094
+distanceTrue: 233.37095642089844
+R-near neighbors:
+4981
+
+NeuralLSH [Neural LSH]
+Query: 16643
+Nearest neighbor-1: 16643
+distanceApproximate: 0.0
+distanceTrue: 0.0
+Nearest neighbor-2: 17051
+distanceApproximate: 200.0124969482422
+distanceTrue: 200.0124969482422
+Nearest neighbor-3: 16629
+distanceApproximate: 241.1866455078125
+distanceTrue: 237.10757446289062
+Nearest neighbor-4: 15819
+distanceApproximate: 253.69863891601562
+distanceTrue: 240.7467498779297
+Nearest neighbor-5: 18357
+distanceApproximate: 256.8229064941406
+distanceTrue: 241.1866455078125
+Nearest neighbor-6: 9513
+distanceApproximate: 257.3149719238281
+distanceTrue: 241.71470642089844
+Nearest neighbor-7: 8001
+distanceApproximate: 264.9905700683594
+distanceTrue: 244.5669708251953
+Nearest neighbor-8: 2989
+distanceApproximate: 268.333740234375
+distanceTrue: 249.13851928710938
+Nearest neighbor-9: 18170
+distanceApproximate: 268.4827880859375
+distanceTrue: 249.82794189453125
+Nearest neighbor-10: 19336
+distanceApproximate: 269.8425598144531
+distanceTrue: 253.69863891601562
+R-near neighbors:
+16643
+
+NeuralLSH [Neural LSH]
+Query: 19117
+Nearest neighbor-1: 19117
+distanceApproximate: 0.0
+distanceTrue: 0.0
+Nearest neighbor-2: 19136
+distanceApproximate: 170.32028198242188
+distanceTrue: 170.32028198242188
+Nearest neighbor-3: 18937
+distanceApproximate: 230.54066467285156
+distanceTrue: 217.50631713867188
+Nearest neighbor-4: 946
+distanceApproximate: 241.41458129882812
+distanceTrue: 220.11587524414062
+Nearest neighbor-5: 3040
+distanceApproximate: 245.25904846191406
+distanceTrue: 230.54066467285156
+Nearest neighbor-6: 17408
+distanceApproximate: 249.58164978027344
+distanceTrue: 231.71534729003906
+Nearest neighbor-7: 17825
+distanceApproximate: 249.82794189453125
+distanceTrue: 241.41458129882812
+Nearest neighbor-8: 17300
+distanceApproximate: 251.4835968017578
+distanceTrue: 245.25904846191406
+Nearest neighbor-9: 11469
+distanceApproximate: 253.15213012695312
+distanceTrue: 245.4811553955078
+Nearest neighbor-10: 3367
+distanceApproximate: 254.14759826660156
+distanceTrue: 248.36264038085938
+R-near neighbors:
+19117
+
+NeuralLSH [Neural LSH]
+Query: 5306
+Nearest neighbor-1: 5306
+distanceApproximate: 0.0
+distanceTrue: 0.0
+Nearest neighbor-2: 5230
+distanceApproximate: 189.9921112060547
+distanceTrue: 189.9921112060547
+Nearest neighbor-3: 6155
+distanceApproximate: 270.8320617675781
+distanceTrue: 270.8320617675781
+Nearest neighbor-4: 2649
+distanceApproximate: 294.3008728027344
+distanceTrue: 276.68756103515625
+Nearest neighbor-5: 507
+distanceApproximate: 298.9163818359375
+distanceTrue: 294.3008728027344
+Nearest neighbor-6: 17109
+distanceApproximate: 300.4396667480469
+distanceTrue: 298.9163818359375
+Nearest neighbor-7: 16440
+distanceApproximate: 301.413330078125
+distanceTrue: 299.8799743652344
+Nearest neighbor-8: 14430
+distanceApproximate: 303.263916015625
+distanceTrue: 300.1949462890625
+Nearest neighbor-9: 15964
+distanceApproximate: 303.65936279296875
+distanceTrue: 300.4396667480469
+Nearest neighbor-10: 17204
+distanceApproximate: 305.7629699707031
+distanceTrue: 301.413330078125
+R-near neighbors:
+5306
+
+Average AF: 1.0
+Recall@N: 0.68
+QPS: 340.5816139350467
+tApproximateAverage: 0.002936153800101238
+tTrueAverage: 0.009246047599981466
+NeuralLSH [Neural LSH]
+Query: 19134
+Nearest neighbor-1: 19134
+distanceApproximate: 0.0
+distanceTrue: 0.0
+Nearest neighbor-2: 18323
+distanceApproximate: 83.81526947021484
+distanceTrue: 83.81526947021484
+Nearest neighbor-3: 17702
+distanceApproximate: 124.37041473388672
+distanceTrue: 124.37041473388672
+Nearest neighbor-4: 17467
+distanceApproximate: 257.274169921875
+distanceTrue: 257.274169921875
+Nearest neighbor-5: 1921
+distanceApproximate: 291.3554382324219
+distanceTrue: 291.1236877441406
+Nearest neighbor-6: 16191
+distanceApproximate: 302.1357421875
+distanceTrue: 291.3554382324219
+Nearest neighbor-7: 16387
+distanceApproximate: 302.5293273925781
+distanceTrue: 302.1357421875
+Nearest neighbor-8: 14758
+distanceApproximate: 305.75970458984375
+distanceTrue: 302.5293273925781
+Nearest neighbor-9: 16931
+distanceApproximate: 309.3832702636719
+distanceTrue: 305.75970458984375
+Nearest neighbor-10: 6086
+distanceApproximate: 310.4593505859375
+distanceTrue: 309.3832702636719
+R-near neighbors:
+19134
+
+NeuralLSH [Neural LSH]
+Query: 4981
+Nearest neighbor-1: 4981
+distanceApproximate: 0.0
+distanceTrue: 0.0
+Nearest neighbor-2: 4476
+distanceApproximate: 182.39517211914062
+distanceTrue: 182.39517211914062
+Nearest neighbor-3: 4724
+distanceApproximate: 202.52407836914062
+distanceTrue: 202.52407836914062
+Nearest neighbor-4: 4495
+distanceApproximate: 217.20957946777344
+distanceTrue: 217.20957946777344
+Nearest neighbor-5: 4793
+distanceApproximate: 231.25526428222656
+distanceTrue: 220.03863525390625
+Nearest neighbor-6: 4547
+distanceApproximate: 232.61557006835938
+distanceTrue: 224.39251708984375
+Nearest neighbor-7: 4650
+distanceApproximate: 232.66929626464844
+distanceTrue: 231.25526428222656
+Nearest neighbor-8: 4507
+distanceApproximate: 233.37095642089844
+distanceTrue: 232.61557006835938
+Nearest neighbor-9: 18996
+distanceApproximate: 236.83116149902344
+distanceTrue: 232.66929626464844
+Nearest neighbor-10: 4779
+distanceApproximate: 241.43943786621094
+distanceTrue: 233.37095642089844
+R-near neighbors:
+4981
+
+NeuralLSH [Neural LSH]
+Query: 16643
+Nearest neighbor-1: 16643
+distanceApproximate: 0.0
+distanceTrue: 0.0
+Nearest neighbor-2: 17051
+distanceApproximate: 200.0124969482422
+distanceTrue: 200.0124969482422
+Nearest neighbor-3: 16629
+distanceApproximate: 241.1866455078125
+distanceTrue: 237.10757446289062
+Nearest neighbor-4: 18357
+distanceApproximate: 256.8229064941406
+distanceTrue: 240.7467498779297
+Nearest neighbor-5: 13006
+distanceApproximate: 276.25531005859375
+distanceTrue: 241.1866455078125
+Nearest neighbor-6: 17112
+distanceApproximate: 276.781494140625
+distanceTrue: 241.71470642089844
+Nearest neighbor-7: 15929
+distanceApproximate: 277.9532470703125
+distanceTrue: 244.5669708251953
+Nearest neighbor-8: 13414
+distanceApproximate: 282.72601318359375
+distanceTrue: 249.13851928710938
+Nearest neighbor-9: 16361
+distanceApproximate: 283.5101318359375
+distanceTrue: 249.82794189453125
+Nearest neighbor-10: 1833
+distanceApproximate: 284.09857177734375
+distanceTrue: 253.69863891601562
+R-near neighbors:
+16643
+
+NeuralLSH [Neural LSH]
+Query: 19117
+Nearest neighbor-1: 19117
+distanceApproximate: 0.0
+distanceTrue: 0.0
+Nearest neighbor-2: 19136
+distanceApproximate: 170.32028198242188
+distanceTrue: 170.32028198242188
+Nearest neighbor-3: 3512
+distanceApproximate: 217.50631713867188
+distanceTrue: 217.50631713867188
+Nearest neighbor-4: 3269
+distanceApproximate: 220.11587524414062
+distanceTrue: 220.11587524414062
+Nearest neighbor-5: 18937
+distanceApproximate: 230.54066467285156
+distanceTrue: 230.54066467285156
+Nearest neighbor-6: 946
+distanceApproximate: 241.41458129882812
+distanceTrue: 231.71534729003906
+Nearest neighbor-7: 3040
+distanceApproximate: 245.25904846191406
+distanceTrue: 241.41458129882812
+Nearest neighbor-8: 17825
+distanceApproximate: 249.82794189453125
+distanceTrue: 245.25904846191406
+Nearest neighbor-9: 11469
+distanceApproximate: 253.15213012695312
+distanceTrue: 245.4811553955078
+Nearest neighbor-10: 14141
+distanceApproximate: 253.74594116210938
+distanceTrue: 248.36264038085938
+R-near neighbors:
+19117
+
+NeuralLSH [Neural LSH]
+Query: 5306
+Nearest neighbor-1: 5306
+distanceApproximate: 0.0
+distanceTrue: 0.0
+Nearest neighbor-2: 5230
+distanceApproximate: 189.9921112060547
+distanceTrue: 189.9921112060547
+Nearest neighbor-3: 6155
+distanceApproximate: 270.8320617675781
+distanceTrue: 270.8320617675781
+Nearest neighbor-4: 13250
+distanceApproximate: 300.1949462890625
+distanceTrue: 276.68756103515625
+Nearest neighbor-5: 15503
+distanceApproximate: 304.25811767578125
+distanceTrue: 294.3008728027344
+Nearest neighbor-6: 16761
+distanceApproximate: 305.7155456542969
+distanceTrue: 298.9163818359375
+Nearest neighbor-7: 18980
+distanceApproximate: 306.83056640625
+distanceTrue: 299.8799743652344
+Nearest neighbor-8: 2743
+distanceApproximate: 308.2823486328125
+distanceTrue: 300.1949462890625
+Nearest neighbor-9: 15875
+distanceApproximate: 311.69696044921875
+distanceTrue: 300.4396667480469
+Nearest neighbor-10: 14137
+distanceApproximate: 313.9601745605469
+distanceTrue: 301.413330078125
+R-near neighbors:
+5306
+
+Average AF: 1.0
+Recall@N: 0.62
+QPS: 577.0838613639436
+tApproximateAverage: 0.0017328504000033718
+tTrueAverage: 0.009002811599975758
+NeuralLSH [Neural LSH]
+Query: 19134
+Nearest neighbor-1: 19134
+distanceApproximate: 0.0
+distanceTrue: 0.0
+Nearest neighbor-2: 18323
+distanceApproximate: 83.81526947021484
+distanceTrue: 83.81526947021484
+Nearest neighbor-3: 17702
+distanceApproximate: 124.37041473388672
+distanceTrue: 124.37041473388672
+Nearest neighbor-4: 17467
+distanceApproximate: 257.274169921875
+distanceTrue: 257.274169921875
+Nearest neighbor-5: 16191
+distanceApproximate: 302.1357421875
+distanceTrue: 291.1236877441406
+Nearest neighbor-6: 16387
+distanceApproximate: 302.5293273925781
+distanceTrue: 291.3554382324219
+Nearest neighbor-7: 14758
+distanceApproximate: 305.75970458984375
+distanceTrue: 302.1357421875
+Nearest neighbor-8: 16931
+distanceApproximate: 309.3832702636719
+distanceTrue: 302.5293273925781
+Nearest neighbor-9: 17373
+distanceApproximate: 312.6595458984375
+distanceTrue: 305.75970458984375
+Nearest neighbor-10: 14437
+distanceApproximate: 317.0236511230469
+distanceTrue: 309.3832702636719
+R-near neighbors:
+19134
+
+NeuralLSH [Neural LSH]
+Query: 4981
+Nearest neighbor-1: 4981
+distanceApproximate: 0.0
+distanceTrue: 0.0
+Nearest neighbor-2: 4476
+distanceApproximate: 182.39517211914062
+distanceTrue: 182.39517211914062
+Nearest neighbor-3: 4724
+distanceApproximate: 202.52407836914062
+distanceTrue: 202.52407836914062
+Nearest neighbor-4: 4793
+distanceApproximate: 231.25526428222656
+distanceTrue: 217.20957946777344
+Nearest neighbor-5: 4547
+distanceApproximate: 232.61557006835938
+distanceTrue: 220.03863525390625
+Nearest neighbor-6: 4507
+distanceApproximate: 233.37095642089844
+distanceTrue: 224.39251708984375
+Nearest neighbor-7: 18996
+distanceApproximate: 236.83116149902344
+distanceTrue: 231.25526428222656
+Nearest neighbor-8: 4629
+distanceApproximate: 240.929443359375
+distanceTrue: 232.61557006835938
+Nearest neighbor-9: 6318
+distanceApproximate: 242.87033081054688
+distanceTrue: 232.66929626464844
+Nearest neighbor-10: 10744
+distanceApproximate: 249.65576171875
+distanceTrue: 233.37095642089844
+R-near neighbors:
+4981
+
+NeuralLSH [Neural LSH]
+Query: 16643
+Nearest neighbor-1: 16643
+distanceApproximate: 0.0
+distanceTrue: 0.0
+Nearest neighbor-2: 17051
+distanceApproximate: 200.0124969482422
+distanceTrue: 200.0124969482422
+Nearest neighbor-3: 16629
+distanceApproximate: 241.1866455078125
+distanceTrue: 237.10757446289062
+Nearest neighbor-4: 14845
+distanceApproximate: 275.798828125
+distanceTrue: 240.7467498779297
+Nearest neighbor-5: 14803
+distanceApproximate: 280.5512390136719
+distanceTrue: 241.1866455078125
+Nearest neighbor-6: 11993
+distanceApproximate: 281.01422119140625
+distanceTrue: 241.71470642089844
+Nearest neighbor-7: 14770
+distanceApproximate: 282.34197998046875
+distanceTrue: 244.5669708251953
+Nearest neighbor-8: 3249
+distanceApproximate: 282.4517517089844
+distanceTrue: 249.13851928710938
+Nearest neighbor-9: 3298
+distanceApproximate: 283.7657470703125
+distanceTrue: 249.82794189453125
+Nearest neighbor-10: 3687
+distanceApproximate: 284.3800354003906
+distanceTrue: 253.69863891601562
+R-near neighbors:
+16643
+
+NeuralLSH [Neural LSH]
+Query: 19117
+Nearest neighbor-1: 19117
+distanceApproximate: 0.0
+distanceTrue: 0.0
+Nearest neighbor-2: 19136
+distanceApproximate: 170.32028198242188
+distanceTrue: 170.32028198242188
+Nearest neighbor-3: 18937
+distanceApproximate: 230.54066467285156
+distanceTrue: 217.50631713867188
+Nearest neighbor-4: 946
+distanceApproximate: 241.41458129882812
+distanceTrue: 220.11587524414062
+Nearest neighbor-5: 3040
+distanceApproximate: 245.25904846191406
+distanceTrue: 230.54066467285156
+Nearest neighbor-6: 17825
+distanceApproximate: 249.82794189453125
+distanceTrue: 231.71534729003906
+Nearest neighbor-7: 3367
+distanceApproximate: 254.14759826660156
+distanceTrue: 241.41458129882812
+Nearest neighbor-8: 12829
+distanceApproximate: 256.6437072753906
+distanceTrue: 245.25904846191406
+Nearest neighbor-9: 3619
+distanceApproximate: 257.8255310058594
+distanceTrue: 245.4811553955078
+Nearest neighbor-10: 2747
+distanceApproximate: 258.33892822265625
+distanceTrue: 248.36264038085938
+R-near neighbors:
+19117
+
+NeuralLSH [Neural LSH]
+Query: 5306
+Nearest neighbor-1: 5306
+distanceApproximate: 0.0
+distanceTrue: 0.0
+Nearest neighbor-2: 6155
+distanceApproximate: 270.8320617675781
+distanceTrue: 189.9921112060547
+Nearest neighbor-3: 13952
+distanceApproximate: 276.68756103515625
+distanceTrue: 270.8320617675781
+Nearest neighbor-4: 2649
+distanceApproximate: 294.3008728027344
+distanceTrue: 276.68756103515625
+Nearest neighbor-5: 15745
+distanceApproximate: 299.8799743652344
+distanceTrue: 294.3008728027344
+Nearest neighbor-6: 15856
+distanceApproximate: 306.9348449707031
+distanceTrue: 298.9163818359375
+Nearest neighbor-7: 16191
+distanceApproximate: 307.58087158203125
+distanceTrue: 299.8799743652344
+Nearest neighbor-8: 13662
+distanceApproximate: 308.2336730957031
+distanceTrue: 300.1949462890625
+Nearest neighbor-9: 16387
+distanceApproximate: 308.930419921875
+distanceTrue: 300.4396667480469
+Nearest neighbor-10: 2710
+distanceApproximate: 310.6750793457031
+distanceTrue: 301.413330078125
+R-near neighbors:
+5306
+
+Average AF: 1.0
+Recall@N: 0.54
+QPS: 236.00732623928596
+tApproximateAverage: 0.004237156599901937
+tTrueAverage: 0.009787431200038554
+NeuralLSH [Neural LSH]
+Query: 19134
+Nearest neighbor-1: 19134
+distanceApproximate: 0.0
+distanceTrue: 0.0
+Nearest neighbor-2: 18323
+distanceApproximate: 83.81526947021484
+distanceTrue: 83.81526947021484
+Nearest neighbor-3: 17702
+distanceApproximate: 124.37041473388672
+distanceTrue: 124.37041473388672
+Nearest neighbor-4: 17467
+distanceApproximate: 257.274169921875
+distanceTrue: 257.274169921875
+Nearest neighbor-5: 1921
+distanceApproximate: 291.3554382324219
+distanceTrue: 291.1236877441406
+Nearest neighbor-6: 16191
+distanceApproximate: 302.1357421875
+distanceTrue: 291.3554382324219
+Nearest neighbor-7: 16387
+distanceApproximate: 302.5293273925781
+distanceTrue: 302.1357421875
+Nearest neighbor-8: 14758
+distanceApproximate: 305.75970458984375
+distanceTrue: 302.5293273925781
+Nearest neighbor-9: 16931
+distanceApproximate: 309.3832702636719
+distanceTrue: 305.75970458984375
+Nearest neighbor-10: 6086
+distanceApproximate: 310.4593505859375
+distanceTrue: 309.3832702636719
+R-near neighbors:
+19134
+
+NeuralLSH [Neural LSH]
+Query: 4981
+Nearest neighbor-1: 4981
+distanceApproximate: 0.0
+distanceTrue: 0.0
+Nearest neighbor-2: 4476
+distanceApproximate: 182.39517211914062
+distanceTrue: 182.39517211914062
+Nearest neighbor-3: 4724
+distanceApproximate: 202.52407836914062
+distanceTrue: 202.52407836914062
+Nearest neighbor-4: 4495
+distanceApproximate: 217.20957946777344
+distanceTrue: 217.20957946777344
+Nearest neighbor-5: 4793
+distanceApproximate: 231.25526428222656
+distanceTrue: 220.03863525390625
+Nearest neighbor-6: 4547
+distanceApproximate: 232.61557006835938
+distanceTrue: 224.39251708984375
+Nearest neighbor-7: 4650
+distanceApproximate: 232.66929626464844
+distanceTrue: 231.25526428222656
+Nearest neighbor-8: 4507
+distanceApproximate: 233.37095642089844
+distanceTrue: 232.61557006835938
+Nearest neighbor-9: 18996
+distanceApproximate: 236.83116149902344
+distanceTrue: 232.66929626464844
+Nearest neighbor-10: 4779
+distanceApproximate: 241.43943786621094
+distanceTrue: 233.37095642089844
+R-near neighbors:
+4981
+
+NeuralLSH [Neural LSH]
+Query: 16643
+Nearest neighbor-1: 16643
+distanceApproximate: 0.0
+distanceTrue: 0.0
+Nearest neighbor-2: 17051
+distanceApproximate: 200.0124969482422
+distanceTrue: 200.0124969482422
+Nearest neighbor-3: 16629
+distanceApproximate: 241.1866455078125
+distanceTrue: 237.10757446289062
+Nearest neighbor-4: 9513
+distanceApproximate: 257.3149719238281
+distanceTrue: 240.7467498779297
+Nearest neighbor-5: 15929
+distanceApproximate: 277.9532470703125
+distanceTrue: 241.1866455078125
+Nearest neighbor-6: 9236
+distanceApproximate: 285.9510498046875
+distanceTrue: 241.71470642089844
+Nearest neighbor-7: 15867
+distanceApproximate: 288.3851623535156
+distanceTrue: 244.5669708251953
+Nearest neighbor-8: 16161
+distanceApproximate: 292.133544921875
+distanceTrue: 249.13851928710938
+Nearest neighbor-9: 16368
+distanceApproximate: 293.72607421875
+distanceTrue: 249.82794189453125
+Nearest neighbor-10: 17737
+distanceApproximate: 295.53173828125
+distanceTrue: 253.69863891601562
+R-near neighbors:
+16643
+
+NeuralLSH [Neural LSH]
+Query: 19117
+Nearest neighbor-1: 19117
+distanceApproximate: 0.0
+distanceTrue: 0.0
+Nearest neighbor-2: 19136
+distanceApproximate: 170.32028198242188
+distanceTrue: 170.32028198242188
+Nearest neighbor-3: 3512
+distanceApproximate: 217.50631713867188
+distanceTrue: 217.50631713867188
+Nearest neighbor-4: 3269
+distanceApproximate: 220.11587524414062
+distanceTrue: 220.11587524414062
+Nearest neighbor-5: 18937
+distanceApproximate: 230.54066467285156
+distanceTrue: 230.54066467285156
+Nearest neighbor-6: 17825
+distanceApproximate: 249.82794189453125
+distanceTrue: 231.71534729003906
+Nearest neighbor-7: 11469
+distanceApproximate: 253.15213012695312
+distanceTrue: 241.41458129882812
+Nearest neighbor-8: 14141
+distanceApproximate: 253.74594116210938
+distanceTrue: 245.25904846191406
+Nearest neighbor-9: 9988
+distanceApproximate: 256.30255126953125
+distanceTrue: 245.4811553955078
+Nearest neighbor-10: 3619
+distanceApproximate: 257.8255310058594
+distanceTrue: 248.36264038085938
+R-near neighbors:
+19117
+
+NeuralLSH [Neural LSH]
+Query: 5306
+Nearest neighbor-1: 5306
+distanceApproximate: 0.0
+distanceTrue: 0.0
+Nearest neighbor-2: 5230
+distanceApproximate: 189.9921112060547
+distanceTrue: 189.9921112060547
+Nearest neighbor-3: 6155
+distanceApproximate: 270.8320617675781
+distanceTrue: 270.8320617675781
+Nearest neighbor-4: 13250
+distanceApproximate: 300.1949462890625
+distanceTrue: 276.68756103515625
+Nearest neighbor-5: 15503
+distanceApproximate: 304.25811767578125
+distanceTrue: 294.3008728027344
+Nearest neighbor-6: 17624
+distanceApproximate: 307.7499084472656
+distanceTrue: 298.9163818359375
+Nearest neighbor-7: 2743
+distanceApproximate: 308.2823486328125
+distanceTrue: 299.8799743652344
+Nearest neighbor-8: 4289
+distanceApproximate: 311.5878601074219
+distanceTrue: 300.1949462890625
+Nearest neighbor-9: 15875
+distanceApproximate: 311.69696044921875
+distanceTrue: 300.4396667480469
+Nearest neighbor-10: 14137
+distanceApproximate: 313.9601745605469
+distanceTrue: 301.413330078125
+R-near neighbors:
+5306
+
+Average AF: 1.0
+Recall@N: 0.58
+QPS: 186.8556330228819
+tApproximateAverage: 0.005351725199943758
+tTrueAverage: 0.015369128199381521
+NeuralLSH [Neural LSH]
+Query: 405
+Nearest neighbor-1: 405
+distanceApproximate: 0.0
+distanceTrue: 0.0
+Nearest neighbor-2: 341
+distanceApproximate: 4.293673515319824
+distanceTrue: 4.293673515319824
+Nearest neighbor-3: 281
+distanceApproximate: 5.235844612121582
+distanceTrue: 5.235844612121582
+Nearest neighbor-4: 1791
+distanceApproximate: 5.861114978790283
+distanceTrue: 5.861114978790283
+Nearest neighbor-5: 235
+distanceApproximate: 5.866014003753662
+distanceTrue: 5.866014003753662
+Nearest neighbor-6: 1603
+distanceApproximate: 6.024424076080322
+distanceTrue: 6.024424076080322
+Nearest neighbor-7: 321
+distanceApproximate: 6.197272300720215
+distanceTrue: 6.197272300720215
+Nearest neighbor-8: 361
+distanceApproximate: 6.277795791625977
+distanceTrue: 6.277795791625977
+Nearest neighbor-9: 157
+distanceApproximate: 6.352247714996338
+distanceTrue: 6.352247714996338
+Nearest neighbor-10: 107
+distanceApproximate: 6.5249528884887695
+distanceTrue: 6.5249528884887695
+R-near neighbors:
+405
+
+NeuralLSH [Neural LSH]
+Query: 1190
+Nearest neighbor-1: 1190
+distanceApproximate: 0.0
+distanceTrue: 0.0
+Nearest neighbor-2: 770
+distanceApproximate: 5.778454780578613
+distanceTrue: 5.778454780578613
+Nearest neighbor-3: 1916
+distanceApproximate: 5.989931583404541
+distanceTrue: 5.989931583404541
+Nearest neighbor-4: 260
+distanceApproximate: 6.582006931304932
+distanceTrue: 6.582006931304932
+Nearest neighbor-5: 506
+distanceApproximate: 7.163246154785156
+distanceTrue: 7.163246154785156
+Nearest neighbor-6: 1876
+distanceApproximate: 7.682598114013672
+distanceTrue: 7.682598114013672
+Nearest neighbor-7: 418
+distanceApproximate: 7.704482555389404
+distanceTrue: 7.704482555389404
+Nearest neighbor-8: 1888
+distanceApproximate: 8.081342697143555
+distanceTrue: 7.746721267700195
+Nearest neighbor-9: 1102
+distanceApproximate: 8.097074508666992
+distanceTrue: 7.756081581115723
+Nearest neighbor-10: 1662
+distanceApproximate: 8.210654258728027
+distanceTrue: 7.771997451782227
+R-near neighbors:
+1190
+
+NeuralLSH [Neural LSH]
+Query: 1132
+Nearest neighbor-1: 1132
+distanceApproximate: 0.0
+distanceTrue: 0.0
+Nearest neighbor-2: 270
+distanceApproximate: 2.3114144802093506
+distanceTrue: 2.3114144802093506
+Nearest neighbor-3: 1118
+distanceApproximate: 2.6861343383789062
+distanceTrue: 2.6861343383789062
+Nearest neighbor-4: 124
+distanceApproximate: 2.800595760345459
+distanceTrue: 2.800595760345459
+Nearest neighbor-5: 1458
+distanceApproximate: 2.8701462745666504
+distanceTrue: 2.8701462745666504
+Nearest neighbor-6: 152
+distanceApproximate: 3.100572347640991
+distanceTrue: 3.100572347640991
+Nearest neighbor-7: 1084
+distanceApproximate: 3.163408041000366
+distanceTrue: 3.163408041000366
+Nearest neighbor-8: 1012
+distanceApproximate: 3.2729244232177734
+distanceTrue: 3.2729244232177734
+Nearest neighbor-9: 450
+distanceApproximate: 3.3508052825927734
+distanceTrue: 3.3508052825927734
+Nearest neighbor-10: 1699
+distanceApproximate: 3.3668694496154785
+distanceTrue: 3.3668694496154785
+R-near neighbors:
+1132
+
+NeuralLSH [Neural LSH]
+Query: 731
+Nearest neighbor-1: 731
+distanceApproximate: 0.0
+distanceTrue: 0.0
+Nearest neighbor-2: 715
+distanceApproximate: 3.127152919769287
+distanceTrue: 3.127152919769287
+Nearest neighbor-3: 695
+distanceApproximate: 3.7155346870422363
+distanceTrue: 3.7155346870422363
+Nearest neighbor-4: 811
+distanceApproximate: 3.9452736377716064
+distanceTrue: 3.9452736377716064
+Nearest neighbor-5: 867
+distanceApproximate: 4.27379035949707
+distanceTrue: 4.27379035949707
+Nearest neighbor-6: 321
+distanceApproximate: 4.766772747039795
+distanceTrue: 4.766772747039795
+Nearest neighbor-7: 291
+distanceApproximate: 4.922471523284912
+distanceTrue: 4.922471523284912
+Nearest neighbor-8: 861
+distanceApproximate: 4.922652721405029
+distanceTrue: 4.922652721405029
+Nearest neighbor-9: 1603
+distanceApproximate: 4.982888221740723
+distanceTrue: 4.982888221740723
+Nearest neighbor-10: 327
+distanceApproximate: 5.056394100189209
+distanceTrue: 5.056394100189209
+R-near neighbors:
+731
+
+NeuralLSH [Neural LSH]
+Query: 1754
+Nearest neighbor-1: 1754
+distanceApproximate: 0.0
+distanceTrue: 0.0
+Nearest neighbor-2: 476
+distanceApproximate: 6.847402572631836
+distanceTrue: 6.847402572631836
+Nearest neighbor-3: 5
+distanceApproximate: 7.088996887207031
+distanceTrue: 7.088996887207031
+Nearest neighbor-4: 813
+distanceApproximate: 7.892274379730225
+distanceTrue: 7.892274379730225
+Nearest neighbor-5: 199
+distanceApproximate: 7.989156723022461
+distanceTrue: 7.89633321762085
+Nearest neighbor-6: 1299
+distanceApproximate: 8.06194019317627
+distanceTrue: 7.989156723022461
+Nearest neighbor-7: 1573
+distanceApproximate: 8.123779296875
+distanceTrue: 8.025908470153809
+Nearest neighbor-8: 1194
+distanceApproximate: 8.14455795288086
+distanceTrue: 8.06194019317627
+Nearest neighbor-9: 635
+distanceApproximate: 8.150110244750977
+distanceTrue: 8.123779296875
+Nearest neighbor-10: 693
+distanceApproximate: 8.200028419494629
+distanceTrue: 8.14455795288086
+R-near neighbors:
+1754
+
+Average AF: 1.0
+Recall@N: 0.9
+QPS: 196.52754691033013
+tApproximateAverage: 0.0050883452000562105
+tTrueAverage: 0.007467064600859885
+NeuralLSH [Neural LSH]
+Query: 19134
+Nearest neighbor-1: 19134
+distanceApproximate: 0.0
+distanceTrue: 0.0
+Nearest neighbor-2: 18323
+distanceApproximate: 83.81526947021484
+distanceTrue: 83.81526947021484
+Nearest neighbor-3: 17702
+distanceApproximate: 124.37041473388672
+distanceTrue: 124.37041473388672
+Nearest neighbor-4: 17467
+distanceApproximate: 257.274169921875
+distanceTrue: 257.274169921875
+Nearest neighbor-5: 1921
+distanceApproximate: 291.3554382324219
+distanceTrue: 291.1236877441406
+Nearest neighbor-6: 16191
+distanceApproximate: 302.1357421875
+distanceTrue: 291.3554382324219
+Nearest neighbor-7: 16387
+distanceApproximate: 302.5293273925781
+distanceTrue: 302.1357421875
+Nearest neighbor-8: 14758
+distanceApproximate: 305.75970458984375
+distanceTrue: 302.5293273925781
+Nearest neighbor-9: 16931
+distanceApproximate: 309.3832702636719
+distanceTrue: 305.75970458984375
+Nearest neighbor-10: 6086
+distanceApproximate: 310.4593505859375
+distanceTrue: 309.3832702636719
+R-near neighbors:
+19134
+
+NeuralLSH [Neural LSH]
+Query: 4981
+Nearest neighbor-1: 4981
+distanceApproximate: 0.0
+distanceTrue: 0.0
+Nearest neighbor-2: 4476
+distanceApproximate: 182.39517211914062
+distanceTrue: 182.39517211914062
+Nearest neighbor-3: 4724
+distanceApproximate: 202.52407836914062
+distanceTrue: 202.52407836914062
+Nearest neighbor-4: 4495
+distanceApproximate: 217.20957946777344
+distanceTrue: 217.20957946777344
+Nearest neighbor-5: 4793
+distanceApproximate: 231.25526428222656
+distanceTrue: 220.03863525390625
+Nearest neighbor-6: 4547
+distanceApproximate: 232.61557006835938
+distanceTrue: 224.39251708984375
+Nearest neighbor-7: 4650
+distanceApproximate: 232.66929626464844
+distanceTrue: 231.25526428222656
+Nearest neighbor-8: 4507
+distanceApproximate: 233.37095642089844
+distanceTrue: 232.61557006835938
+Nearest neighbor-9: 18996
+distanceApproximate: 236.83116149902344
+distanceTrue: 232.66929626464844
+Nearest neighbor-10: 4779
+distanceApproximate: 241.43943786621094
+distanceTrue: 233.37095642089844
+R-near neighbors:
+4981
+
+NeuralLSH [Neural LSH]
+Query: 16643
+Nearest neighbor-1: 16643
+distanceApproximate: 0.0
+distanceTrue: 0.0
+Nearest neighbor-2: 17051
+distanceApproximate: 200.0124969482422
+distanceTrue: 200.0124969482422
+Nearest neighbor-3: 16629
+distanceApproximate: 241.1866455078125
+distanceTrue: 237.10757446289062
+Nearest neighbor-4: 18357
+distanceApproximate: 256.8229064941406
+distanceTrue: 240.7467498779297
+Nearest neighbor-5: 13006
+distanceApproximate: 276.25531005859375
+distanceTrue: 241.1866455078125
+Nearest neighbor-6: 17112
+distanceApproximate: 276.781494140625
+distanceTrue: 241.71470642089844
+Nearest neighbor-7: 15929
+distanceApproximate: 277.9532470703125
+distanceTrue: 244.5669708251953
+Nearest neighbor-8: 13414
+distanceApproximate: 282.72601318359375
+distanceTrue: 249.13851928710938
+Nearest neighbor-9: 16361
+distanceApproximate: 283.5101318359375
+distanceTrue: 249.82794189453125
+Nearest neighbor-10: 1833
+distanceApproximate: 284.09857177734375
+distanceTrue: 253.69863891601562
+R-near neighbors:
+16643
+
+NeuralLSH [Neural LSH]
+Query: 19117
+Nearest neighbor-1: 19117
+distanceApproximate: 0.0
+distanceTrue: 0.0
+Nearest neighbor-2: 19136
+distanceApproximate: 170.32028198242188
+distanceTrue: 170.32028198242188
+Nearest neighbor-3: 3512
+distanceApproximate: 217.50631713867188
+distanceTrue: 217.50631713867188
+Nearest neighbor-4: 3269
+distanceApproximate: 220.11587524414062
+distanceTrue: 220.11587524414062
+Nearest neighbor-5: 18937
+distanceApproximate: 230.54066467285156
+distanceTrue: 230.54066467285156
+Nearest neighbor-6: 946
+distanceApproximate: 241.41458129882812
+distanceTrue: 231.71534729003906
+Nearest neighbor-7: 3040
+distanceApproximate: 245.25904846191406
+distanceTrue: 241.41458129882812
+Nearest neighbor-8: 17825
+distanceApproximate: 249.82794189453125
+distanceTrue: 245.25904846191406
+Nearest neighbor-9: 11469
+distanceApproximate: 253.15213012695312
+distanceTrue: 245.4811553955078
+Nearest neighbor-10: 14141
+distanceApproximate: 253.74594116210938
+distanceTrue: 248.36264038085938
+R-near neighbors:
+19117
+
+NeuralLSH [Neural LSH]
+Query: 5306
+Nearest neighbor-1: 5306
+distanceApproximate: 0.0
+distanceTrue: 0.0
+Nearest neighbor-2: 5230
+distanceApproximate: 189.9921112060547
+distanceTrue: 189.9921112060547
+Nearest neighbor-3: 6155
+distanceApproximate: 270.8320617675781
+distanceTrue: 270.8320617675781
+Nearest neighbor-4: 2649
+distanceApproximate: 294.3008728027344
+distanceTrue: 276.68756103515625
+Nearest neighbor-5: 507
+distanceApproximate: 298.9163818359375
+distanceTrue: 294.3008728027344
+Nearest neighbor-6: 13250
+distanceApproximate: 300.1949462890625
+distanceTrue: 298.9163818359375
+Nearest neighbor-7: 17109
+distanceApproximate: 300.4396667480469
+distanceTrue: 299.8799743652344
+Nearest neighbor-8: 16440
+distanceApproximate: 301.413330078125
+distanceTrue: 300.1949462890625
+Nearest neighbor-9: 14430
+distanceApproximate: 303.263916015625
+distanceTrue: 300.4396667480469
+Nearest neighbor-10: 15503
+distanceApproximate: 304.25811767578125
+distanceTrue: 301.413330078125
+R-near neighbors:
+5306
+
+Average AF: 1.0
+Recall@N: 0.7
+QPS: 89.38027382874708
+tApproximateAverage: 0.011188150999805658
+tTrueAverage: 0.008371429600083502

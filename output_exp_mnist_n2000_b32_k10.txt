@@ -158,23 +158,23 @@ distanceTrue: 7.89633321762085
 Nearest neighbor-6: 1299
 distanceApproximate: 8.06194019317627
 distanceTrue: 7.989156723022461
-Nearest neighbor-7: 635
-distanceApproximate: 8.150110244750977
-distanceTrue: 8.025908470153809
-Nearest neighbor-8: 693
+Nearest neighbor-7: 693
 distanceApproximate: 8.200028419494629
-distanceTrue: 8.06194019317627
-Nearest neighbor-9: 1881
+distanceTrue: 8.025908470153809
+Nearest neighbor-8: 1881
 distanceApproximate: 8.298042297363281
+distanceTrue: 8.06194019317627
+Nearest neighbor-9: 1048
+distanceApproximate: 8.436308860778809
 distanceTrue: 8.123779296875
-Nearest neighbor-10: 493
-distanceApproximate: 8.424073219299316
+Nearest neighbor-10: 159
+distanceApproximate: 8.461382865905762
 distanceTrue: 8.14455795288086
 R-near neighbors:
 1754
 
 Average AF: 1.0
 Recall@N: 0.8400000000000001
-QPS: 330.19934530840777
-tApproximateAverage: 0.0030284735999885014
-tTrueAverage: 0.0069577710002704405
+QPS: 658.6066386094215
+tApproximateAverage: 0.001518357000031756
+tTrueAverage: 0.004709902200011129

@@ -47,23 +47,23 @@ distanceTrue: 202.52407836914062
 Nearest neighbor-4: 4495
 distanceApproximate: 217.20957946777344
 distanceTrue: 217.20957946777344
-Nearest neighbor-5: 8441
-distanceApproximate: 220.03863525390625
-distanceTrue: 220.03863525390625
-Nearest neighbor-6: 5320
-distanceApproximate: 224.39251708984375
-distanceTrue: 224.39251708984375
-Nearest neighbor-7: 4793
+Nearest neighbor-5: 4793
 distanceApproximate: 231.25526428222656
-distanceTrue: 231.25526428222656
-Nearest neighbor-8: 4547
+distanceTrue: 220.03863525390625
+Nearest neighbor-6: 4547
 distanceApproximate: 232.61557006835938
-distanceTrue: 232.61557006835938
-Nearest neighbor-9: 4650
+distanceTrue: 224.39251708984375
+Nearest neighbor-7: 4650
 distanceApproximate: 232.66929626464844
-distanceTrue: 232.66929626464844
-Nearest neighbor-10: 4507
+distanceTrue: 231.25526428222656
+Nearest neighbor-8: 4507
 distanceApproximate: 233.37095642089844
+distanceTrue: 232.61557006835938
+Nearest neighbor-9: 18996
+distanceApproximate: 236.83116149902344
+distanceTrue: 232.66929626464844
+Nearest neighbor-10: 4779
+distanceApproximate: 241.43943786621094
 distanceTrue: 233.37095642089844
 R-near neighbors:
 4981
@@ -79,26 +79,26 @@ distanceTrue: 200.0124969482422
 Nearest neighbor-3: 16629
 distanceApproximate: 241.1866455078125
 distanceTrue: 237.10757446289062
-Nearest neighbor-4: 9513
-distanceApproximate: 257.3149719238281
+Nearest neighbor-4: 15819
+distanceApproximate: 253.69863891601562
 distanceTrue: 240.7467498779297
-Nearest neighbor-5: 12873
-distanceApproximate: 262.4290466308594
+Nearest neighbor-5: 18357
+distanceApproximate: 256.8229064941406
 distanceTrue: 241.1866455078125
-Nearest neighbor-6: 18701
-distanceApproximate: 263.7953796386719
+Nearest neighbor-6: 9513
+distanceApproximate: 257.3149719238281
 distanceTrue: 241.71470642089844
 Nearest neighbor-7: 8001
 distanceApproximate: 264.9905700683594
 distanceTrue: 244.5669708251953
-Nearest neighbor-8: 14339
-distanceApproximate: 266.2611389160156
+Nearest neighbor-8: 2989
+distanceApproximate: 268.333740234375
 distanceTrue: 249.13851928710938
-Nearest neighbor-9: 19121
-distanceApproximate: 268.4343566894531
-distanceTrue: 249.82794189453125
-Nearest neighbor-10: 18170
+Nearest neighbor-9: 18170
 distanceApproximate: 268.4827880859375
+distanceTrue: 249.82794189453125
+Nearest neighbor-10: 19336
+distanceApproximate: 269.8425598144531
 distanceTrue: 253.69863891601562
 R-near neighbors:
 16643
@@ -114,26 +114,26 @@ distanceTrue: 170.32028198242188
 Nearest neighbor-3: 18937
 distanceApproximate: 230.54066467285156
 distanceTrue: 217.50631713867188
-Nearest neighbor-4: 19453
-distanceApproximate: 231.71534729003906
-distanceTrue: 220.11587524414062
-Nearest neighbor-5: 946
+Nearest neighbor-4: 946
 distanceApproximate: 241.41458129882812
-distanceTrue: 230.54066467285156
-Nearest neighbor-6: 3040
+distanceTrue: 220.11587524414062
+Nearest neighbor-5: 3040
 distanceApproximate: 245.25904846191406
+distanceTrue: 230.54066467285156
+Nearest neighbor-6: 17408
+distanceApproximate: 249.58164978027344
 distanceTrue: 231.71534729003906
-Nearest neighbor-7: 17834
-distanceApproximate: 245.4811553955078
-distanceTrue: 241.41458129882812
-Nearest neighbor-8: 19047
-distanceApproximate: 248.36264038085938
-distanceTrue: 245.25904846191406
-Nearest neighbor-9: 17825
+Nearest neighbor-7: 17825
 distanceApproximate: 249.82794189453125
+distanceTrue: 241.41458129882812
+Nearest neighbor-8: 17300
+distanceApproximate: 251.4835968017578
+distanceTrue: 245.25904846191406
+Nearest neighbor-9: 11469
+distanceApproximate: 253.15213012695312
 distanceTrue: 245.4811553955078
-Nearest neighbor-10: 19670
-distanceApproximate: 251.6028594970703
+Nearest neighbor-10: 3367
+distanceApproximate: 254.14759826660156
 distanceTrue: 248.36264038085938
 R-near neighbors:
 19117
@@ -174,7 +174,7 @@ R-near neighbors:
 5306
 
 Average AF: 1.0
-Recall@N: 0.76
-QPS: 155.99335680672084
-tApproximateAverage: 0.006410529399909137
-tTrueAverage: 0.010894788800032983
+Recall@N: 0.68
+QPS: 340.5816139350467
+tApproximateAverage: 0.002936153800101238
+tTrueAverage: 0.009246047599981466
