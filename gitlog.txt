@@ -1,0 +1,161 @@
+commit 378a27518fa98d76649ae3cc97347a776eeef795
+Author: Fagogenis99 <sdi2100199@di.uoa.gr>
+Date:   Sun Dec 7 22:30:24 2025 +0200
+
+    read me
+
+commit 35dd808348d8b2581ca7eea5218592adba324d9e
+Author: Fagogenis99 <sdi2100199@di.uoa.gr>
+Date:   Sun Dec 7 22:29:40 2025 +0200
+
+    report 3
+
+commit 1c210ad04770bdefe20e5fd0500b48e83b74121b
+Author: Fagogenis99 <sdi2100199@di.uoa.gr>
+Date:   Sun Dec 7 22:28:43 2025 +0200
+
+    report 2
+
+commit 709d74230a29e3b63ba907a4e45aeefcad54ac6e
+Author: Fagogenis99 <sdi2100199@di.uoa.gr>
+Date:   Sun Dec 7 21:37:22 2025 +0200
+
+    report p1
+
+commit ccf99be683a117b00b606950b25367450a1db981
+Author: Fagogenis99 <sdi2100199@di.uoa.gr>
+Date:   Sun Dec 7 21:05:24 2025 +0200
+
+    almost there
+
+commit 1dcfa9d32feb767a97d4e0456b08d14af7adc2a4
+Author: nikosvourtsanis <nickvor927@gmail.com>
+Date:   Sun Dec 7 18:44:07 2025 +0200
+
+    Add Neural LSH build: sklearn/cpp KNN + SIFT(sift only sklearn mode) loader and new indices
+
+commit fc3c20e3ba71a5cf1f0723f35b787db921732a4c
+Author: Fagogenis99 <sdi2100199@di.uoa.gr>
+Date:   Sat Dec 6 20:45:41 2025 +0200
+
+    bigger experiment
+
+commit 9e1a6269e4e71e6bce491edcd8a010e6ba6b22ae
+Author: Fagogenis99 <sdi2100199@di.uoa.gr>
+Date:   Sat Dec 6 13:54:05 2025 +0200
+
+    demo experiment
+
+commit d47104b8ed3361d232db60210d913ed52ba67c15
+Author: Fagogenis99 <sdi2100199@di.uoa.gr>
+Date:   Fri Dec 5 04:02:57 2025 +0200
+
+    sift demo
+
+commit 829eaa935e0db3f716f6245eff2acbd1f9a0e037
+Author: Fagogenis99 <sdi2100199@di.uoa.gr>
+Date:   Wed Dec 3 22:46:10 2025 +0200
+
+    more to do
+
+commit 5c92c7c719e90ee21087bb82b2538743992e8403
+Author: nikosvourtsanis <nickvor927@gmail.com>
+Date:   Wed Dec 3 14:02:19 2025 +0200
+
+    graph both from c++ and sklearn
+
+commit 03f23ab29c5cec8085b42add0714b76b12fc495f
+Author: nikosvourtsanis <nickvor927@gmail.com>
+Date:   Mon Dec 1 19:14:22 2025 +0200
+
+    data parsing file ok
+
+commit 313b72657734289aa384f1b641508135d9b7387f
+Author: Fagogenis99 <sdi2100199@di.uoa.gr>
+Date:   Wed Nov 26 19:53:54 2025 +0200
+
+    real data demo
+
+commit f0999d37080c9b965856637d90ec80ccbdbed93d
+Author: Fagogenis99 <sdi2100199@di.uoa.gr>
+Date:   Wed Nov 26 19:22:09 2025 +0200
+
+    CLI demos
+
+commit 3d962245a193adb3904f4116a45c13f93d83f03f
+Author: Fagogenis99 <sdi2100199@di.uoa.gr>
+Date:   Wed Nov 26 18:42:41 2025 +0200
+
+    save/load mechanism
+
+commit 87140c36ca28a4c4c2bce74121dd3fd78f07df4a
+Author: Fagogenis99 <sdi2100199@di.uoa.gr>
+Date:   Mon Nov 24 03:20:26 2025 +0200
+
+    demo output
+
+commit 4209370e7b14cdebc0db693fc2ed99ea258888bf
+Author: Fagogenis99 <sdi2100199@di.uoa.gr>
+Date:   Mon Nov 24 02:05:21 2025 +0200
+
+    demo nlsh_build.py
+
+commit 42c8e2a40c87da7b8fe4b0ab46f8cf673aaf6b9c
+Author: Fagogenis99 <sdi2100199@di.uoa.gr>
+Date:   Mon Nov 24 01:57:25 2025 +0200
+
+    first mlp test
+
+commit 6b0eb67b6bfbf3ce72ff0ea5ee01aac6d2b9284d
+Author: Fagogenis99 <sdi2100199@di.uoa.gr>
+Date:   Mon Nov 24 00:55:47 2025 +0200
+
+    kahip for small mnist subset
+
+commit 2652697bbca8196467f69e31e63ebf98ef451407
+Author: Fagogenis99 <sdi2100199@di.uoa.gr>
+Date:   Sun Nov 23 01:05:54 2025 +0200
+
+    changes in previous code
+
+commit 5bfcb16ae106a4581eeae17cefadb22c52270239
+Author: Fagogenis99 <sdi2100199@di.uoa.gr>
+Date:   Sun Nov 23 00:46:31 2025 +0200
+
+    data_pars_from_libs small changes
+
+commit cf895bfa1bc0ce7f53f6fa9b4c464e6b1c8746ec
+Author: Fagogenis99 <sdi2100199@di.uoa.gr>
+Date:   Sun Nov 23 00:22:54 2025 +0200
+
+    Add .gitignore to ignore venv and local files
+
+commit 4edaf97467ba4f1b74fd5a2173475eaf7e5dce07
+Author: nikosvourtsanis <nickvor927@gmail.com>
+Date:   Thu Nov 20 15:54:37 2025 +0200
+
+    progress with partition with kahip file vol 2
+
+commit 7b85cc06f3973b3393b5a1d89313c3e761e64ec7
+Author: nikosvourtsanis <nickvor927@gmail.com>
+Date:   Thu Nov 20 13:25:24 2025 +0200
+
+    progress with partition with kahip file
+
+commit 129eb1e72b1c25046b103d86d1bfd1ccd3139984
+Author: nikosvourtsanis <nickvor927@gmail.com>
+Date:   Fri Nov 14 18:12:14 2025 +0200
+
+    build_knn and (only) mnist loading--sift to be done later
+
+commit ad2f673b75dbd608caec70301100b20f493702ee
+Author: nikosvourtsanis <nickvor927@gmail.com>
+Date:   Fri Nov 14 12:04:29 2025 +0200
+
+    Project 2 Folder Structure Made
+
+commit 24ec751e7c76aa5b89b28fee862e0e381475592a
+Author: nikosvourtsanis <126562779+nikosvourtsanis@users.noreply.github.com>
+Date:   Thu Nov 13 14:21:00 2025 +0200
+
+    Initial commit
