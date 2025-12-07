@@ -5,10 +5,12 @@ import pickle
 import argparse
 
 from collections import Counter
-from typing import List, Dict, Any, Sequence
+from typing import List, Dict, Any, Sequence, Optional
 
 from src.utils.data_pars_from_libs import load_dataset
 from src.graph.part_by_kahip import kahip_partition
+
+
 from src.models.mlp import BlockMLP, train_block_mlp
 
 
@@ -106,15 +108,24 @@ def build_nlsh_index(
     num_epochs: int = 10,
     batch_size: int = 256,
     lr: float = 1e-3,
+    knn_backend: str = "sklearn",
+    cpp_exe: Optional[str] = None,
+    cpp_data_file: Optional[str] = None,
+    cpp_data_type: Optional[str] = None,
+    cpp_index_file: str = "indices/knn_graph.bin",
+    cpp_knn_method: str = "ivf",
+    cpp_extra_args: Optional[List[str]] = None,
 ) -> Dict[str, Any]:
     """
     Build a Neural LSH index on a subset of a dataset (MNIST or SIFT).
 
     Steps:
       1) Load dataset (MNIST / SIFT) and keep first n points.
-      2) Compute KaHIP partition (blocks).
-      3) Train BlockMLP to predict blocks from x.
-      4) Build inverted lists (block -> list of indices).
+      2) Build k-NN graph (either via sklearn brute-force or C++ Project1 ANN),
+         symmetrize + weights + CSR.
+      3) Run KaHIP partition → block labels.
+      4) Train BlockMLP to predict blocks from x.
+      5) Build inverted lists (block -> list of indices).
 
     Returns
     -------
@@ -140,8 +151,45 @@ def build_nlsh_index(
     n_samples = n
     print(f"Using subset: n={n_samples}, dim={dim}")
 
-    # 2) KaHIP partition
+    # 2) KaHIP partition (k-NN graph + CSR done inside kahip_partition)
     print(f"\nRunning KaHIP partition with k={k}, nblocks={nblocks}...")
+    knn_backend = knn_backend.lower()
+    if knn_backend not in ("sklearn", "cpp"):
+        raise ValueError(f"knn_backend must be 'sklearn' or 'cpp', got {knn_backend}")
+
+    use_cpp = (knn_backend == "cpp")
+    cpp_params = None
+
+    if use_cpp:
+        if cpp_exe is None:
+            raise ValueError("cpp_exe must be provided when knn_backend='cpp'")
+        if cpp_data_file is None:
+            raise ValueError("cpp_data_file must be provided when knn_backend='cpp'")
+
+        # data_type for C++: if not explicitly given, use the same as Python
+        cpp_data_type = (cpp_data_type or data_type).lower()
+
+        extra_args = list(cpp_extra_args) if cpp_extra_args else []
+        extra_args.extend(["-base_limit", str(n_samples)])
+
+        cpp_params = {
+            "exe_path": cpp_exe,
+            "data_path": cpp_data_file,
+            "data_type": cpp_data_type,
+            "index_path": cpp_index_file,
+            "method": cpp_knn_method,
+            "extra_args": extra_args,
+        }
+
+        print("\n[build_nlsh_index] Using C++ backend for k-NN graph:")
+        print(f"  exe_path   = {cpp_exe}")
+        print(f"  data_path  = {cpp_data_file}")
+        print(f"  data_type  = {cpp_data_type}")
+        print(f"  index_path = {cpp_index_file}")
+        print(f"  method     = {cpp_knn_method}")
+        if extra_args:
+            print(f"  extra_args = {extra_args}")
+
     edgecut, blocks = kahip_partition(
         X=X,
         k=k,
@@ -151,6 +199,8 @@ def build_nlsh_index(
         metric="euclidean",
         mode=2,
         suppress_output=True,
+        use_cpp=use_cpp,
+        cpp_params=cpp_params,
     )
     print(f"Partition done. Edgecut = {edgecut}")
 
@@ -277,6 +327,52 @@ def parse_args_build():
         help="Directory to store the Neural LSH index.",
     )
 
+    # ------------- NEW: choose k-NN backend -------------
+    parser.add_argument(
+        "--knn-backend",
+        type=str,
+        default="sklearn",
+        choices=["sklearn", "cpp"],
+        help="Backend for k-NN graph: 'sklearn' (exact) or 'cpp' (Project1 ANN).",
+    )
+
+    parser.add_argument(
+        "--cpp-exe",
+        type=str,
+        default="../Software-Development-Project1/search",
+        help="Path to C++ search executable (for knn-backend=cpp).",
+    )
+
+    parser.add_argument(
+        "--cpp-data-file",
+        type=str,
+        default=None,
+        help="Path to dataset file for C++ (e.g. MNIST idx3-ubyte or SIFT .fvecs).",
+    )
+
+    parser.add_argument(
+        "--cpp-data-type",
+        type=str,
+        default=None,
+        help="Data type for C++ (-type). If None, uses --data-type.",
+    )
+
+    parser.add_argument(
+        "--cpp-index-file",
+        type=str,
+        default="indices/knn_graph_cpp.bin",
+        help="Where C++ writes the binary k-NN graph (-i).",
+    )
+
+    parser.add_argument(
+        "--cpp-knn-method",
+        type=str,
+        default="ivf",
+        choices=["lsh", "cube", "ivf", "pq"],
+        help="Which ANN method from Project1 to use to build k-NN graph.",
+    )
+
+    # Simple version: no extra args by default; you can extend if needed
     return parser.parse_args()
 
 
@@ -284,15 +380,16 @@ def main():
     args = parse_args_build()
 
     print("Building Neural LSH index with:")
-    print(f"  data_root = {args.data_root}")
-    print(f"  data_type = {args.data_type}")
-    print(f"  n         = {args.n}")
-    print(f"  k         = {args.k}")
-    print(f"  blocks    = {args.blocks}")
-    print(f"  epochs    = {args.epochs}")
-    print(f"  batch     = {args.batch_size}")
-    print(f"  lr        = {args.lr}")
-    print(f"  out_dir   = {args.index_dir}")
+    print(f"  data_root    = {args.data_root}")
+    print(f"  data_type    = {args.data_type}")
+    print(f"  n            = {args.n}")
+    print(f"  k            = {args.k}")
+    print(f"  blocks       = {args.blocks}")
+    print(f"  epochs       = {args.epochs}")
+    print(f"  batch        = {args.batch_size}")
+    print(f"  lr           = {args.lr}")
+    print(f"  out_dir      = {args.index_dir}")
+    print(f"  knn_backend  = {args.knn_backend}")
 
     index = build_nlsh_index(
         data_root=args.data_root,
@@ -304,6 +401,13 @@ def main():
         num_epochs=args.epochs,
         batch_size=args.batch_size,
         lr=args.lr,
+        knn_backend=args.knn_backend,
+        cpp_exe=args.cpp_exe,
+        cpp_data_file=args.cpp_data_file,
+        cpp_data_type=args.cpp_data_type,
+        cpp_index_file=args.cpp_index_file,
+        cpp_knn_method=args.cpp_knn_method,
+        cpp_extra_args=None,   # you can wire this later if you want
     )
 
     save_nlsh_index(index, args.index_dir)
