@@ -4,14 +4,12 @@ from typing import Sequence, Optional
 
 
 class BlockMLP(nn.Module):
-    """
-    A simple MLP that maps R^d -> R^B,
-    where B = number of blocks (partitions from KaHIP).
+    # A simple MLP that maps R^d -> R^B,
+    # where B = number of blocks (partitions from KaHIP).
 
-    Usage:
-        model = BlockMLP(input_dim=784, num_blocks=16, hidden_dims=(512, 256))
-        logits = model(x)  # x shape: (batch_size, 784)
-    """
+    # Usage:
+    #     model = BlockMLP(input_dim=784, num_blocks=16, hidden_dims=(512, 256))
+    #     logits = model(x)  # x shape: (batch_size, 784)
 
     def __init__(
         self,
@@ -33,10 +31,9 @@ class BlockMLP(nn.Module):
         self.classifier = nn.Linear(last_dim, num_blocks)
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
-        """
-        x: (batch_size, input_dim)
-        returns: logits (batch_size, num_blocks)
-        """
+        
+        # x: (batch_size, input_dim)
+        # returns: logits (batch_size, num_blocks)
         h = self.feature_extractor(x)
         logits = self.classifier(h)
         return logits
@@ -51,31 +48,29 @@ def train_block_mlp(
     lr: float = 1e-3,
     device: Optional[torch.device] = None,
 ):
-    """
-    Simple training loop for BlockMLP on (X, y).
+    # Simple training loop for BlockMLP on (X, y).
 
-    Parameters
-    ----------
-    model : BlockMLP
-        The MLP model to train.
-    X : torch.Tensor
-        Training data, shape (n_samples, input_dim), float32.
-    y : torch.Tensor
-        Block labels, shape (n_samples,), int64 (long).
-    num_epochs : int
-        Number of training epochs.
-    batch_size : int
-        Batch size for SGD.
-    lr : float
-        Learning rate.
-    device : torch.device or None
-        If None, use CUDA if available, else CPU.
+    # Parameters
+    # ----------
+    # model : BlockMLP
+    #     The MLP model to train.
+    # X : torch.Tensor
+    #     Training data, shape (n_samples, input_dim), float32.
+    # y : torch.Tensor
+    #     Block labels, shape (n_samples,), int64 (long).
+    # num_epochs : int
+    #     Number of training epochs.
+    # batch_size : int
+    #     Batch size for SGD.
+    # lr : float
+    #     Learning rate.
+    # device : torch.device or None
+    #     If None, use CUDA if available, else CPU.
 
-    Returns
-    -------
-    model : BlockMLP
-        The trained model (in-place but returned for convenience).
-    """
+    # Returns
+    # -------
+    # model : BlockMLP
+    #     The trained model (in-place but returned for convenience).
     if device is None:
         device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 

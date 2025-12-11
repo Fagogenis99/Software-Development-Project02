@@ -12,30 +12,30 @@ from .build_knn import (
 def convert_to_weighted_undirected(
     knn_indices: np.ndarray,
 ) -> Tuple[List[List[int]], List[List[int]]]:
-    """
-    Convert a directed k-NN graph (knn_indices) to an undirected weighted graph
-    as in the Neural LSH description.
+    
+    # Convert a directed k-NN graph (knn_indices) to an undirected weighted graph
+    # as in the Neural LSH description.
 
-    Entry
-    -----
-    knn_indices : np.ndarray, shape (n, k)
-        knn_indices[i, :] = indices of k nearest neighbors of i (directed).
+    # Entry
+    # -----
+    # knn_indices : np.ndarray, shape (n, k)
+    #     knn_indices[i, :] = indices of k nearest neighbors of i (directed).
 
-    Neural LSH theory
-    -----------------
-    - Initially we have directed edges i -> j if j ∈ NN_k(i).
-    - Symmetrization: {i,j} ∈ E if j ∈ NN_k(i) OR i ∈ NN_k(j).
-    - Edge weights:
-        * 2 if i ↔ j (mutual neighbors),
-        * 1 if it is one-sided (only i -> j or only j -> i).
+    # Neural LSH theory
+    # -----------------
+    # - Initially we have directed edges i -> j if j ∈ NN_k(i).
+    # - Symmetrization: {i,j} ∈ E if j ∈ NN_k(i) OR i ∈ NN_k(j).
+    # - Edge weights:
+    #     * 2 if i ↔ j (mutual neighbors),
+    #     * 1 if it is one-sided (only i -> j or only j -> i).
 
-    Exit
-    ----
-    adjacency_lists : List[List[int]]
-        adjacency_lists[i] = list of j neighbors of node i (undirected).
-    weight_lists : List[List[int]]
-        weight_lists[i][t] = weight for edge (i, adjacency_lists[i][t]) ∈ {1, 2}.
-    """
+    # Exit
+    # ----
+    # adjacency_lists : List[List[int]]
+    #     adjacency_lists[i] = list of j neighbors of node i (undirected).
+    # weight_lists : List[List[int]]
+    #     weight_lists[i][t] = weight for edge (i, adjacency_lists[i][t]) ∈ {1, 2}.
+    
     if knn_indices.ndim != 2:
         raise ValueError(
             f"knn_indices must be 2D array of shape (n, k), got shape {knn_indices.shape}"
@@ -97,28 +97,28 @@ def convert_adjacency_to_csr(
     adjacency_lists: List[List[int]],
     weight_lists: List[List[int]],
 ) -> Tuple[List[int], List[int], List[int], List[int]]:
-    """
-    Convert adjacency lists to CSR format (vwgt, xadj, adjcwgt, adjncy)
-    as required by KaHIP.
 
-    Entry
-    -----
-    adjacency_lists[i] : List[int]
-        Neighbors of node i.
-    weight_lists[i] : List[int]
-        Weights for edges from node i to its neighbors.
+    # Convert adjacency lists to CSR format (vwgt, xadj, adjcwgt, adjncy)
+    # as required by KaHIP.
 
-    Exit
-    ----
-    vwgt : List[int]
-        Node weights (here all 1).
-    xadj : List[int]
-        CSR row pointer. Neighbors of i are in adjncy[xadj[i] : xadj[i+1]].
-    adjcwgt : List[int]
-        Edge weights corresponding to adjncy.
-    adjncy : List[int]
-        Neighbor indices (0-based).
-    """
+    # Entry
+    # -----
+    # adjacency_lists[i] : List[int]
+    #     Neighbors of node i.
+    # weight_lists[i] : List[int]
+    #     Weights for edges from node i to its neighbors.
+
+    # Exit
+    # ----
+    # vwgt : List[int]
+    #     Node weights (here all 1).
+    # xadj : List[int]
+    #     CSR row pointer. Neighbors of i are in adjncy[xadj[i] : xadj[i+1]].
+    # adjcwgt : List[int]
+    #     Edge weights corresponding to adjncy.
+    # adjncy : List[int]
+    #     Neighbor indices (0-based).
+
     n = len(adjacency_lists)
     if n != len(weight_lists):
         raise ValueError(
@@ -153,29 +153,28 @@ def build_weighted_knn_csr(
     use_cpp: bool = False,
     cpp_params: dict = None,
 ):
-    """
-    Build weighted k-NN graph → convert to CSR.
-    Can use sklearn (exact) or C++ (approximate).
 
-    Parameters
-    ----------
-    use_cpp : bool
-        If True → run the C++ executable to build KNN graph.
-        If False → use sklearn brute force.
+    # Build weighted k-NN graph → convert to CSR.
+    # Can use sklearn (exact) or C++ (approximate).
 
-    cpp_params : dict
-        {
-            "exe_path": ".../search",
-            "data_path": "...",
-            "data_type": "mnist" | "sift",
-            "index_path": "knn.bin",
-            "method": "ivf" | "cube" | "lsh" | "pq",
-            "extra_args": [...]
-        }
-    """
+    # Parameters
+    # ----------
+    # use_cpp : bool
+    #     If True → run the C++ executable to build KNN graph.
+    #     If False → use sklearn brute force.
+
+    # cpp_params : dict
+    #     {
+    #         "exe_path": ".../search",
+    #         "data_path": "...",
+    #         "data_type": "mnist" | "sift",
+    #         "index_path": "knn.bin",
+    #         "method": "ivf" | "cube" | "lsh" | "pq",
+    #         "extra_args": [...]
+    #     }
 
     # -------------------------------------
-    # 1️⃣ Choose Python sklearn or C++ ANN
+    #  Choose Python sklearn or C++ ANN
     # -------------------------------------
     if use_cpp:
         if cpp_params is None:
@@ -217,35 +216,33 @@ def kahip_partition(
     use_cpp: bool = False,
     cpp_params: dict = None,
 ):
-    """
-    Build a weighted k-NN graph from X, convert it to CSR, and run KaHIP.
+    # Build a weighted k-NN graph from X, convert it to CSR, and run KaHIP.
 
-    Entry
-    -----
-    X : np.ndarray, shape (n, d)
-        Input dataset.
-    k : int
-        Number of neighbors for the k-NN graph.
-    nblocks : int
-        Number of partitions (blocks) to create.
-    imbalance : float
-        Allowed imbalance between block weights (e.g., 0.03 for 3%).
-    seed : int
-        Random seed for KaHIP.
-    metric : str
-        Distance metric for k-NN (e.g. "euclidean").
-    mode : int
-        KaHIP mode, e.g. 0=FAST, 1=ECO, 2=STRONG.
-    suppress_output : bool
-        If True, KaHIP will not print to stdout.
+    # Entry
+    # -----
+    # X : np.ndarray, shape (n, d)
+    #     Input dataset.
+    # k : int
+    #     Number of neighbors for the k-NN graph.
+    # nblocks : int
+    #     Number of partitions (blocks) to create.
+    # imbalance : float
+    #     Allowed imbalance between block weights (e.g., 0.03 for 3%).
+    # seed : int
+    #     Random seed for KaHIP.
+    # metric : str
+    #     Distance metric for k-NN (e.g. "euclidean").
+    # mode : int
+    #     KaHIP mode, e.g. 0=FAST, 1=ECO, 2=STRONG.
+    # suppress_output : bool
+    #     If True, KaHIP will not print to stdout.
 
-    Exit
-    ----
-    edgecut : int
-        Total weight of cut edges.
-    blocks : List[int]
-        blocks[i] ∈ {0, ..., nblocks-1} is the part assignment of node i.
-    """
+    # Exit
+    # ----
+    # edgecut : int
+    #     Total weight of cut edges.
+    # blocks : List[int]
+    #     blocks[i] ∈ {0, ..., nblocks-1} is the part assignment of node i.
     vwgt, xadj, adjcwgt, adjncy = build_weighted_knn_csr (
         X,
         k=k,

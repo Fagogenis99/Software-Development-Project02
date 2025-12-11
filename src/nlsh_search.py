@@ -13,9 +13,9 @@ def brute_force_knn_with_range(
     k: int = 10,
     R: float = 2.0,
 ) -> Tuple[np.ndarray, np.ndarray, List[int]]:
-    """
-    Brute-force L2 k-NN search + R-near neighbors.
-    """
+    
+    # Brute-force L2 k-NN search + R-near neighbors.
+    
     q = q.astype(np.float32)
     diff = X - q[None, :]           # (n, d)
     d2 = np.sum(diff * diff, axis=1)
@@ -41,9 +41,8 @@ def nlsh_knn_query(
     top_blocks: int = 1,
     k: int = 10,
 ) -> Tuple[np.ndarray, np.ndarray, List[int]]:
-    """
-    Neural LSH k-NN search using the learned MLP and inverted lists.
-    """
+    # Neural LSH k-NN search using the learned MLP and inverted lists.
+
     X = index["X"]
     inv_lists: List[List[int]] = index["inv_lists"]
     model = index["model"]
@@ -68,7 +67,7 @@ def nlsh_knn_query(
         candidate_indices.extend(inv_lists[b])
 
     if len(candidate_indices) == 0:
-        # degenerate case, fallback to full brute force
+        # Degenerate case, fallback to full brute force
         print("Warning: no candidates in selected blocks, falling back to full search.")
         diff = X - q[None, :]
         d2 = np.sum(diff * diff, axis=1)
@@ -107,8 +106,8 @@ def write_query_result(
     r_neighbors_ids: List[int],
 ):
     """
-    Γράφει στο αρχείο f τα αποτελέσματα για ΕΝΑ query
-    στη μορφή του PDF.
+    Write to file f the results for ONE query
+    in the format required by the PDF / assignment.
     """
     print(f"{method_name} [Neural LSH]", file=f)
     print(f"Query: {query_id}", file=f)
@@ -188,16 +187,14 @@ def parse_args_search():
 
 
 def main():
-    """
-    Demo version με CLI:
-      - Φορτώνει Neural LSH index από δίσκο.
-      - Διαλέγει μερικά τυχαία queries από το dataset.
-      - Για κάθε query:
-          * Neural LSH approximate search
-          * Brute-force true search
-      - Υπολογίζει AF, Recall@N, QPS, tApproximateAverage, tTrueAverage
-      - Γράφει αποτελέσματα στο output file (τύπου 1ης εργασίας).
-    """
+    # Demo version with CLI:
+    #   - Loads Neural LSH index from disk.
+    #   - Selects a few random queries from the dataset.
+    #   - For each query:
+    #       * Neural LSH approximate search
+    #       * Brute-force true search
+    #   - Computes AF, Recall@N, QPS, tApproximateAverage, tTrueAverage
+    #   - Writes results to the output file (same style as the 1st assignment).
     args = parse_args_search()
 
     if args.data_type != "mnist":
@@ -215,7 +212,7 @@ def main():
     T = args.top_blocks
     n_queries = min(args.queries, n)
 
-    # random queries από το dataset
+    # Random queries from the dataset
     np.random.seed(0)
     query_indices = np.random.choice(n, size=n_queries, replace=False)
 
@@ -229,7 +226,7 @@ def main():
             q = X[idx]
             query_id = int(idx)
 
-            # Approximate
+            # Approximate search (Neural LSH)
             t0 = perf_counter()
             nn_idx_approx, nn_dist_approx, chosen_blocks = nlsh_knn_query(
                 index,
@@ -241,7 +238,7 @@ def main():
             t_approx = t1 - t0
             approx_times.append(t_approx)
 
-            # True
+            # True search (brute force)
             t0 = perf_counter()
             nn_idx_true, nn_dist_true, r_neighbors = brute_force_knn_with_range(
                 X,

@@ -14,27 +14,27 @@ def build_knn_graph_sklearn(
     metric: str = "euclidean",
     return_distances: bool = False,
 ) -> Tuple[np.ndarray, Optional[np.ndarray]]:
-    """
-    Build a k-nearest neighbors graph from the given data.
 
-    Parameters
-    ----------
-    X : np.ndarray, shape (n_samples, n_features)
-        Input data.
-    k : int
-        Number of nearest neighbors (excluding the point itself).
-    metric : str
-        Distance metric to use (e.g. "euclidean").
-    return_distances : bool
-        If True, also return distances to neighbors.
+    # Build a k-nearest neighbors graph from the given data.
 
-    Returns
-    -------
-    knn_indices : np.ndarray, shape (n_samples, k)
-        knn_indices[i, :] are the indices of the k nearest neighbors of point i.
-    knn_distances : np.ndarray, shape (n_samples, k), optional
-        Distances to the k nearest neighbors (only if return_distances=True).
-    """
+    # Parameters
+    # ----------
+    # X : np.ndarray, shape (n_samples, n_features)
+    #     Input data.
+    # k : int
+    #     Number of nearest neighbors (excluding the point itself).
+    # metric : str
+    #     Distance metric to use (e.g. "euclidean").
+    # return_distances : bool
+    #     If True, also return distances to neighbors.
+
+    # Returns
+    # -------
+    # knn_indices : np.ndarray, shape (n_samples, k)
+    #     knn_indices[i, :] are the indices of the k nearest neighbors of point i.
+    # knn_distances : np.ndarray, shape (n_samples, k), optional
+    #     Distances to the k nearest neighbors (only if return_distances=True).
+    
     if X.ndim != 2:
         raise ValueError("Input data X must be 2D (n_samples, n_features)")
 
@@ -70,18 +70,18 @@ def build_knn_graph_sklearn(
 
 #Read Binary from c++(Porject 1)
 def load_knn_binary(path: str | Path) -> np.ndarray:
-    """
-    Load a k-NN graph from the binary format written by brute::save_knn_binary in C++ (Project 1)
 
-    Format:
-        int32 n
-        int32 K
-        int32[n*K] neighbor indices (row-major: for each i, K neighbors)
+    # Load a k-NN graph from the binary format written by brute::save_knn_binary in C++ (Project 1)
 
-    Returns
-    -------
-    knn_indices : np.ndarray, shape (n, K), dtype=int32
-    """
+    # Format:
+    #     int32 n
+    #     int32 K
+    #     int32[n*K] neighbor indices (row-major: for each i, K neighbors)
+
+    # Returns
+    # -------
+    # knn_indices : np.ndarray, shape (n, K), dtype=int32
+
     path = Path(path)
     if not path.is_file():
         raise FileNotFoundError(f"k-NN binary file not found: {path}")
@@ -113,36 +113,36 @@ def build_knn_graph_cpp(
     extra_args: Optional[List[str]] = None,
     check: bool = True,
 ) -> np.ndarray:
-    """
-    Build a k-NN graph by calling the C++ 'search' executable (Project 1)
-    in -build_knn mode, then load the resulting binary file.
+    
+    # Build a k-NN graph by calling the C++ 'search' executable (Project 1)
+    # in -build_knn mode, then load the resulting binary file.
 
-    Parameters
-    ----------
-    exe_path : str or Path
-        Path to the C++ executable, "../Software-Development-Project1/search".
-    data_path : str or Path
-        Path to the base dataset file (MNIST idx3-ubyte or SIFT .fvecs).
-    data_type : str
-        "mnist" or "sift" (passed to -type).
-    K : int
-        Number of neighbors for the k-NN graph.
-    index_path : str or Path
-        Where to save/read the binary k-NN graph file (argument to -i).
-    method : str
-        Which ANN method to use from Project 1 to build the graph:
-        "lsh", "cube", "ivf", or "pq".
-        (Corresponds to cfg.knn_method in C++.)
-    extra_args : list[str], optional
-        Extra flags to pass to the executable, e.g. ["-kclusters", "50", "-nprobe", "5"].
-    check : bool
-        If True, raises CalledProcessError on non-zero return code.
+    # Parameters
+    # ----------
+    # exe_path : str or Path
+    #     Path to the C++ executable, "../Software-Development-Project1/search".
+    # data_path : str or Path
+    #     Path to the base dataset file (MNIST idx3-ubyte or SIFT .fvecs).
+    # data_type : str
+    #     "mnist" or "sift" (passed to -type).
+    # K : int
+    #     Number of neighbors for the k-NN graph.
+    # index_path : str or Path
+    #     Where to save/read the binary k-NN graph file (argument to -i).
+    # method : str
+    #     Which ANN method to use from Project 1 to build the graph:
+    #     "lsh", "cube", "ivf", or "pq".
+    #     (Corresponds to cfg.knn_method in C++.)
+    # extra_args : list[str], optional
+    #     Extra flags to pass to the executable, e.g. ["-kclusters", "50", "-nprobe", "5"].
+    # check : bool
+    #     If True, raises CalledProcessError on non-zero return code.
 
-    Returns
-    -------
-    knn_indices : np.ndarray, shape (n, K), dtype=int32
-        Neighbor indices produced by the chosen C++ method.
-    """
+    # Returns
+    # -------
+    # knn_indices : np.ndarray, shape (n, K), dtype=int32
+    #     Neighbor indices produced by the chosen C++ method.
+    
     exe_path = Path(exe_path)
     data_path = Path(data_path)
     index_path = Path(index_path)
