@@ -1,96 +1,96 @@
 # Software Development Project 2 – Neural LSH
 
-**Μέλη ομάδας:**  
-- Κωνσταντίνος Φαγογένης (sdi2100199)  
-- Νικόλαος Βουρτσάνης (sdi2200022)
+**Team members:**  
+- Konstantinos Fagogenis (sdi2100199)  
+- Nikolaos Vourtsanis (sdi2200022)
 
 ---
 
-## 1. Σκοπός
+## 1. Purpose
 
-Στόχος του project είναι η υλοποίηση και αξιολόγηση ενός **Neural LSH** ευρετηρίου για προσεγγιστική αναζήτηση k-πλησιέστερων γειτόνων (Approximate k-NN) σε high-dimensional δεδομένα (MNIST, SIFT).  
+The goal of the project is to implement and evaluate a **Neural LSH** index for approximate k-nearest neighbor search (Approximate k-NN) on high-dimensional data (MNIST, SIFT).  
 
-Θέλουμε:
+We want:
 
-- να μειώσουμε δραστικά τον **χρόνο αναζήτησης** σε σχέση με brute-force,  
-- διατηρώντας όσο γίνεται υψηλό **Recall** και Approximation Factor κοντά στο 1,  
-- και να συγκρίνουμε ποιοτικά τη μέθοδό μας με τις κλασικές μεθόδους του Project 1 (LSH, Hypercube, IVF-Flat, IVFPQ).
+- to drastically reduce the **search time** compared to brute-force,  
+- while keeping **Recall** as high as possible and the Approximation Factor close to 1,  
+- and to qualitatively compare our method with the classic methods of Project 1 (LSH, Hypercube, IVF-Flat, IVFPQ).
 
 ---
 
-## 2. Συνοπτική περιγραφή της μεθόδου Neural LSH
+## 2. Brief description of the Neural LSH method
 
-Η ιδέα είναι να “σπάσουμε” το dataset σε **blocks (κάδους)** έτσι ώστε:
+The idea is to “split” the dataset into **blocks (buckets)** so that:
 
-- σημεία που είναι κοντά (στον k-NN γράφο) να ανήκουν στο ίδιο block,
-- και μετά να χρησιμοποιήσουμε ένα **νευρωνικό δίκτυο (MLP)** για να στέλνουμε κάθε query στο σωστό block.
+- points that are close (in the k-NN graph) belong to the same block,
+- and then we use a **neural network (MLP)** to send each query to the correct block.
 
-Το pipeline έχει δύο φάσεις:
+The pipeline has two phases:
 
-1. **Offline (κατασκευή index)**  
-   - Φορτώνουμε το dataset και κρατάμε υποσύνολο (MNIST: n=2000, SIFT: n=20000).  
-   - Χτίζουμε έναν **k-NN γράφο** (k=10) πάνω στα σημεία.  
-   - Χρησιμοποιούμε **KaHIP** για να κάνουμε **graph partitioning** σε B blocks (π.χ. B=8,16,32 για MNIST).  
-   - Παίρνουμε ένα label block για κάθε σημείο και εκπαιδεύουμε ένα **MLP** που, δοθέντος ενός διανύσματος x, προβλέπει το block-id.  
-   - Από τα labels φτιάχνουμε **inverted lists** (block → λίστα με indices σημείων) και αποθηκεύουμε στο δίσκο:
-     - διανύσματα X,  
+1. **Offline (index construction)**  
+   - We load the dataset and keep a subset (MNIST: n=2000, SIFT: n=20000).  
+   - We build a **k-NN graph** (k=10) over the points.  
+   - We use **KaHIP** to do **graph partitioning** into B blocks (e.g. B=8,16,32 for MNIST).  
+   - We get a block label for each point and train an **MLP** that, given a vector x, predicts the block-id.  
+   - From the labels we build **inverted lists** (block → list of point indices) and save to disk:
+     - vectors X,  
      - blocks,  
      - inverted lists,  
-     - το εκπαιδευμένο μοντέλο.
+     - the trained model.
 
 2. **Online (query answering)**  
-   Για κάθε query q:
-   - περνάμε q από το MLP και παίρνουμε πιθανότητες για όλα τα blocks,  
-   - επιλέγουμε τον καλύτερο block (top-1),  
-   - υπολογίζουμε αποστάσεις μόνο στα σημεία αυτού του block και βρίσκουμε τους k πλησιέστερους,  
-   - υπολογίζουμε και τον **πραγματικό** k-NN (brute-force σε όλο το dataset) για να μετρήσουμε τα metrics (AF, Recall, χρόνους).
+   For each query q:
+   - we pass q through the MLP and get probabilities for all blocks,  
+   - we select the best block (top-1),  
+   - we compute distances only to the points of this block and find the k nearest,  
+   - we also compute the **true** k-NN (brute-force over the whole dataset) to measure the metrics (AF, Recall, times).
 
-Έτσι το κόστος ανά query πέφτει περίπου από \(O(n)\) (brute-force) σε \(O(n/B)\) (μέγεθος block), συν ένα πολύ μικρό κόστος forward pass στο MLP.
+This way the cost per query drops roughly from \(O(n)\) (brute-force) to \(O(n/B)\) (block size), plus a very small forward pass cost in the MLP.
 
 ---
 
-## 3. Πειραματική διάταξη
+## 3. Experimental setup
 
 ### 3.1 Datasets
 
 - **MNIST**
-  - Εικόνες 28×28 → διάνυσμα 784 διαστάσεων.
-  - Χρησιμοποιήσαμε υποσύνολο **n = 2000** σημείων.
-  - Μετρική: Ευκλείδεια απόσταση (L2).
+  - 28×28 images → 784-dimensional vector.
+  - We used a subset of **n = 2000** points.
+  - Metric: Euclidean distance (L2).
 
 - **SIFT**
-  - Διάνυσμα 128 διαστάσεων (SIFT descriptors).
-  - Χρησιμοποιήσαμε υποσύνολο **n = 20000** σημείων.
-  - Μετρική: Ευκλείδεια απόσταση (L2).
+  - 128-dimensional vector (SIFT descriptors).
+  - We used a subset of **n = 20000** points.
+  - Metric: Euclidean distance (L2).
 
-### 3.2 Παράμετροι Neural LSH
+### 3.2 Neural LSH parameters
 
-- **k (neighbors)**: k = 10 (τόσο για τον k-NN γράφο όσο και για το τελικό k-NN query).  
-- **Αριθμός blocks B**:
+- **k (neighbors)**: k = 10 (both for the k-NN graph and for the final k-NN query).  
+- **Number of blocks B**:
   - MNIST: B ∈ {8, 16, 32}  
   - SIFT: B ∈ {32, 64, 128}
 - **MLP**:
-  - Δύο κρυφά layers (512 και 256 units, ReLU),
-  - Softmax output με B κλάσεις (ένα block per class),
+  - Two hidden layers (512 and 256 units, ReLU),
+  - Softmax output with B classes (one block per class),
   - 10 epochs, batch size 256, learning rate 1e-3 (Adam).
 
-Ο αριθμός των queries σε κάθε πείραμα είναι μικρός (5 queries), στο ίδιο πνεύμα με το evaluation του Project 1.
+The number of queries in each experiment is small (5 queries), in the same spirit as the evaluation of Project 1.
 
 ### 3.3 Metrics
 
-Για κάθε πείραμα μετράμε:
+For each experiment we measure:
 
 - **Average Approximation Factor (AF)**  
   \[
   AF = \frac{d(q, \hat{n}_1)}{d(q, n_1)}
   \]
-  όπου \(\hat{n}_1\) ο 1ος προσεγγιστικός γείτονας και \(n_1\) ο 1ος πραγματικός.
+  where \(\hat{n}_1\) is the 1st approximate neighbor and \(n_1\) the 1st true one.
 
-- **Recall@N** (εδώ N = k = 10)  
-  Ποιο ποσοστό των πραγματικών k-NN βρίσκονται μέσα στο σύνολο των k προσεγγιστικών.
+- **Recall@N** (here N = k = 10)  
+  What percentage of the true k-NN are found within the set of the k approximate ones.
 
-- **tApprox**: μέσος χρόνος προσεγγιστικής αναζήτησης ανά query (sec).  
-- **tTrue**: μέσος χρόνος brute-force αναζήτησης ανά query (sec).  
+- **tApprox**: average approximate search time per query (sec).  
+- **tTrue**: average brute-force search time per query (sec).  
 - **QPS (Queries Per Second)**:  
   \[
   QPS = \frac{1}{tApprox}
@@ -98,11 +98,11 @@
 
 ---
 
-## 4. Αποτελέσματα και σχολιασμός
+## 4. Results and discussion
 
 ### 4.1 MNIST (n = 2000, k = 10)
 
-Αποτελέσματα για διάφορες τιμές blocks B (C++ backend για k-NN γράφο):
+Results for various values of blocks B (C++ backend for the k-NN graph):
 
 | Dataset | B (blocks) | AF  | Recall | QPS        | tApprox  | tTrue   |
 |--------|------------|-----|--------|------------|----------|---------|
@@ -110,44 +110,44 @@
 | MNIST  | 16         | 1.0 | 0.90   | 423.71     | 0.00236  | 0.00669 |
 | MNIST  | 32         | 1.0 | 0.84   | 658.61     | 0.00152  | 0.00471 |
 
-**Σχόλια:**
+**Comments:**
 
-- **AF = 1.0 παντού** → ο πρώτος προσεγγιστικός γείτονας είναι ουσιαστικά ίδιος με τον πραγματικό πρώτο γείτονα.  
-  Αυτό δείχνει ότι, τουλάχιστον για τον 1ο γείτονα, το Neural LSH δεν “χαλάει” την ποιότητα.
+- **AF = 1.0 everywhere** → the first approximate neighbor is essentially the same as the true first neighbor.  
+  This shows that, at least for the 1st neighbor, Neural LSH does not “hurt” the quality.
 
 - **Trade-off Recall – QPS:**
-  - Από B=8 → B=16:
-    - Recall ανεβαίνει από 0.88 σε 0.90,
-    - QPS εκτοξεύεται από ~86 σε ~424 (≈ 5x πιο γρήγορο).
-  - Από B=16 → B=32:
-    - Recall πέφτει σε 0.84,
-    - QPS ανεβαίνει κι άλλο (~659).
+  - From B=8 → B=16:
+    - Recall rises from 0.88 to 0.90,
+    - QPS skyrockets from ~86 to ~424 (≈ 5x faster).
+  - From B=16 → B=32:
+    - Recall drops to 0.84,
+    - QPS rises even further (~659).
 
-  Άρα:
-  - **Λίγα blocks (B=8)**: μεγαλύτερα blocks, υψηλότερο Recall αλλά αργή αναζήτηση.  
-  - **Πολλά blocks (B=32)**: μικρά blocks, πολύ γρήγορη αναζήτηση, αλλά “χάνουμε” πλέον ένα κομμάτι των πραγματικών γειτόνων.  
+  So:
+  - **Few blocks (B=8)**: larger blocks, higher Recall but slow search.  
+  - **Many blocks (B=32)**: small blocks, very fast search, but we now “lose” a portion of the true neighbors.  
 
-- **“Γλυκό σημείο” (sweet spot):**
-  - Για το MNIST, **B = 16** φαίνεται η πιο ισορροπημένη επιλογή:
-    - Recall 0.90 (πολύ καλό),
-    - QPS ~424 (σημαντική επιτάχυνση σε σχέση με brute-force).
+- **“Sweet spot”:**
+  - For MNIST, **B = 16** seems to be the most balanced choice:
+    - Recall 0.90 (very good),
+    - QPS ~424 (significant speedup compared to brute-force).
 
 ### 4.1.1 sklearn backend (MNIST)
 
-Για B = 16, με sklearn backend αντί για C++:
+For B = 16, with the sklearn backend instead of C++:
 
 | Dataset | Backend  | B | AF  | Recall | QPS    | tApprox   | tTrue    |
 |--------|----------|---|-----|--------|--------|-----------|----------|
 | MNIST  | sklearn  |16 | 1.0 | 0.90   | 91.83  | 0.01089   | 0.01986  |
 
-**Σχόλιο:**  
-Ο κώδικας αναζήτησης είναι ο ίδιος, αλλά το περιβάλλον/υλοποίηση επηρεάζει πολύ τον χρόνο (Python vs C++ κτλ.). Στο sklearn backend το QPS πέφτει κατακόρυφα (~92 αντί για ~424), παρ’ όλα αυτά το Recall παραμένει το ίδιο (0.90), αφού η λογική του index δεν αλλάζει.
+**Comment:**  
+The search code is the same, but the environment/implementation greatly affects the time (Python vs C++ etc.). With the sklearn backend the QPS drops sharply (~92 instead of ~424); nevertheless, the Recall remains the same (0.90), since the logic of the index does not change.
 
 ---
 
 ### 4.2 SIFT (n = 20000, k = 10)
 
-Αποτελέσματα για διαφορετικά blocks (C++ backend):
+Results for different blocks (C++ backend):
 
 | Dataset | B (blocks) | AF  | Recall | QPS        | tApprox  | tTrue   |
 |--------|------------|-----|--------|------------|----------|--------|
@@ -155,77 +155,77 @@
 | SIFT   | 64         | 1.0 | 0.62   | 577.08     | 0.00173  | 0.00900 |
 | SIFT   | 128        | 1.0 | 0.54   | 236.01     | 0.00424  | 0.00979 |
 
-**Σχόλια:**
+**Comments:**
 
-- **AF = 1.0** και εδώ → η πρώτη απόσταση είναι πολύ καλά προσεγγισμένη, παρόλο που το Recall για τους 10 γείτονες είναι χαμηλότερο από MNIST.
+- **AF = 1.0** here too → the first distance is very well approximated, even though the Recall for the 10 neighbors is lower than on MNIST.
 
 - **Recall:**
   - B = 32 → Recall = 0.68  
   - B = 64 → Recall = 0.62  
   - B = 128 → Recall = 0.54  
 
-  Το SIFT είναι πιο δύσκολο dataset (d=128, πιο “αραιό” high-dimensional space). Όσο χωρίζουμε σε περισσότερα blocks, είναι πιο πιθανό κάποιοι από τους πραγματικούς 10 γείτονες να καταλήξουν σε άλλα blocks που δεν εξετάζουμε.
+  SIFT is a harder dataset (d=128, a more “sparse” high-dimensional space). The more blocks we split into, the more likely it is that some of the true 10 neighbors end up in other blocks that we do not examine.
 
 - **QPS:**
-  - Μέχρι B = 64, το QPS αυξάνεται (όπως περιμένουμε: μικρότερα blocks → λιγότερα distance computations).
-  - Στα B = 128, το QPS πέφτει ξανά (~236). Αυτό δείχνει ότι στην πράξη:
-    - το overhead του κώδικα/μικρός αριθμός queries/ασυμμετρία στα μεγέθη blocks μπορούν να επηρεάσουν τα νούμερα,  
-    - δεν είναι πάντα “περισσότερα blocks = δωρεάν κέρδος”.
+  - Up to B = 64, the QPS increases (as we expect: smaller blocks → fewer distance computations).
+  - At B = 128, the QPS drops again (~236). This shows that in practice:
+    - the code overhead/small number of queries/asymmetry in block sizes can affect the numbers,  
+    - it is not always “more blocks = free gain”.
 
-- **Συνολικά για SIFT:**
-  - Neural LSH δίνει QPS από ~236 έως ~577, σε σύγκριση με tTrue ~0.009 sec ανά query (brute-force).
-  - Το Recall όμως είναι σαφώς χαμηλότερο από MNIST (0.54–0.68).
+- **Overall for SIFT:**
+  - Neural LSH gives QPS from ~236 to ~577, compared to tTrue ~0.009 sec per query (brute-force).
+  - The Recall, however, is clearly lower than on MNIST (0.54–0.68).
 
 ### 4.2.1 sklearn backend (SIFT)
 
-Για B = 64:
+For B = 64:
 
 | Dataset | Backend | B  | AF  | Recall | QPS    | tApprox   | tTrue    |
 |--------|---------|----|-----|--------|--------|-----------|----------|
 | SIFT   | sklearn | 64 | 1.0 | 0.58   | 186.86 | 0.00535   | 0.01537  |
 
-**Σχόλιο:**  
-Πάλι βλέπουμε ότι με sklearn backend ο χρόνος επιβαρύνεται (QPS ~187 αντί ~577 με C++), ενώ η ποιότητα (Recall, AF) παραμένει παρόμοια. Ουσιαστικά αλλάζει μόνο η ταχύτητα της υλοποίησης, όχι ο αλγόριθμος.
+**Comment:**  
+Again we see that with the sklearn backend the time suffers (QPS ~187 instead of ~577 with C++), while the quality (Recall, AF) remains similar. Essentially only the speed of the implementation changes, not the algorithm.
 
 ---
 
-### 4.3 Σύγκριση με μεθόδους Project 1 (ποιοτική)
+### 4.3 Comparison with Project 1 methods (qualitative)
 
-Χωρίς να γράψουμε όλα τα νούμερα του Project 1, μπορούμε να κάνουμε κάποιες **ποιοτικές συγκρίσεις**:
+Without writing out all the numbers of Project 1, we can make some **qualitative comparisons**:
 
-- **Με IVF-Flat / IVF-PQ:**
-  - IVF-Flat: κάνει clustering με k-means και φτιάχνει inverted lists ανά cluster.  
-  - Neural LSH: κάνει partition με KaHIP (πάνω σε k-NN γράφο) και φτιάχνει inverted lists ανά block.
-  - Κοινή ιδέα: “πήγαινε το query σε λίγους κάδους, όχι σε όλο το dataset”.
-  - Διαφορά:
-    - IVF-Flat χρησιμοποιεί **γεωμετρικά κέντρα** (centroids),
-    - Neural LSH χρησιμοποιεί **graph partitioning + MLP** (data-aware blocks που σέβονται τη δομή του k-NN γράφου).
+- **With IVF-Flat / IVF-PQ:**
+  - IVF-Flat: does clustering with k-means and builds inverted lists per cluster.  
+  - Neural LSH: does partitioning with KaHIP (on a k-NN graph) and builds inverted lists per block.
+  - Common idea: “take the query to a few buckets, not to the whole dataset”.
+  - Difference:
+    - IVF-Flat uses **geometric centers** (centroids),
+    - Neural LSH uses **graph partitioning + MLP** (data-aware blocks that respect the structure of the k-NN graph).
 
-- **Με LSH / Hypercube:**
-  - LSH/Hypercube: οι κάδοι ορίζονται από τυχαίες προβολές, άρα δεν “ξέρουν” τη δομή του dataset.
-  - Neural LSH: τα blocks βγαίνουν από τον k-NN γράφο → σημεία που είναι πραγματικά κοντά σε L2 έχουν μεγαλύτερη πιθανότητα να βρεθούν στο ίδιο block.
-  - Θεωρητικά αυτό μπορεί να δώσει **καλύτερο Recall για ίδιο QPS**.
+- **With LSH / Hypercube:**
+  - LSH/Hypercube: the buckets are defined by random projections, so they do not “know” the structure of the dataset.
+  - Neural LSH: the blocks come from the k-NN graph → points that are truly close in L2 have a higher probability of ending up in the same block.
+  - In theory this can give **better Recall for the same QPS**.
 
-- **Πρακτικά:**  
-  - Στο MNIST, με σωστή επιλογή B (π.χ. 16) πετυχαίνουμε:
+- **In practice:**  
+  - On MNIST, with the right choice of B (e.g. 16) we achieve:
     - Recall ~0.90,
-    - QPS ~400–600 (ανάλογα backend),
+    - QPS ~400–600 (depending on backend),
     - AF ~1.0.
-  - Αυτά είναι συγκρίσιμα ή και καλύτερα από αρκετές ρυθμίσεις IVF/LSH του Project 1, ειδικά αν μας ενδιαφέρει πολύ ο πρώτος γείτονας.
+  - These are comparable to or even better than several IVF/LSH settings of Project 1, especially if we care a lot about the first neighbor.
 
 ---
 
-## 5. Συμπεράσματα
+## 5. Conclusions
 
-### 5.1 Συμπεράσματα
+### 5.1 Conclusions
 
-1. Το Neural LSH επιτυγχάνει **πολύ καλή προσέγγιση του 1ου γείτονα** (AF ≈ 1.0) τόσο σε MNIST όσο και σε SIFT.  
-2. Υπάρχει έντονο **trade-off μεταξύ Recall και QPS**:
-   - περισσότερα blocks → πιο γρήγορη αναζήτηση αλλά χαμηλότερο Recall,
-   - λιγότερα blocks → πιο αργή αναζήτηση αλλά καλύτερο Recall.
-3. Σε MNIST, τιμές όπως **B = 16** δίνουν πολύ ισορροπημένα αποτελέσματα (Recall 0.90, υψηλό QPS).  
-4. Σε SIFT, το Recall είναι χαμηλότερο (0.54–0.68), κάτι αναμενόμενο λόγω δυσκολίας του dataset και των λίγων queries.  
-5. Σε σχέση με τις κλασικές μεθόδους του Project 1, το Neural LSH:
-   - κινείται στην ίδια φιλοσοφία με IVF-Flat / IVF-PQ,
-   - αλλά χρησιμοποιεί **μάθηση (MLP)** και **graph partitioning** αντί για απλή k-means ομαδοποίηση ή τυχαίες προβολές.
+1. Neural LSH achieves a **very good approximation of the 1st neighbor** (AF ≈ 1.0) on both MNIST and SIFT.  
+2. There is a strong **trade-off between Recall and QPS**:
+   - more blocks → faster search but lower Recall,
+   - fewer blocks → slower search but better Recall.
+3. On MNIST, values such as **B = 16** give very balanced results (Recall 0.90, high QPS).  
+4. On SIFT, the Recall is lower (0.54–0.68), which is expected due to the difficulty of the dataset and the few queries.  
+5. Compared to the classic methods of Project 1, Neural LSH:
+   - follows the same philosophy as IVF-Flat / IVF-PQ,
+   - but uses **learning (MLP)** and **graph partitioning** instead of simple k-means clustering or random projections.
 ---
